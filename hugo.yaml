@@ -10,7 +10,7 @@ hasCJKLanguage: true
 timeZone: "UTC" # 旧站的日期均按 UTC 显示
 
 # 只输出旧站存在的页面类型；首页额外输出 RSS
-disableKinds: ["taxonomy"]
+disableKinds: ["taxonomy", "term"]
 outputs:
   home: ["html", "rss"]
   section: ["html"]

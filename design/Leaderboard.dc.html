@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MoveBench · 评测榜单</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Outfit:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#5B34C9}a:hover{color:#3B1F8F}
+.mb{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#1E1340;-webkit-font-smoothing:antialiased}
+.mb *{box-sizing:border-box}
+.mb p,.mb li,.mb span,.mb strong,.mb td,.mb h3,.mb h4{text-wrap:pretty}
+.mb h1,.mb h2{text-wrap:balance}
+.num{font-family:"Outfit","Noto Sans SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.spring{transition:transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,background-color .3s ease,color .3s ease,border-color .3s ease}
+.lift:hover{transform:translateY(-8px);box-shadow:0 22px 48px rgba(70,36,170,.16)}
+.btn{cursor:pointer;text-decoration:none}
+.btn:hover{transform:scale(1.05)}
+.btn:active{transform:scale(.95)}
+.navlink{text-decoration:none;color:#4A4266}
+.navlink:hover{background:#F1ECFF;color:#3B1F8F;transform:translateY(-2px)}
+.tab{cursor:pointer;border:none;font:inherit}
+.tab:hover{transform:translateY(-2px) scale(1.04)}
+.tab:active{transform:scale(.94)}
+.sortbtn{cursor:pointer;border:none;background:transparent;font:inherit;padding:6px 8px;border-radius:12px}
+.sortbtn:hover{background:#EDE6FF;transform:scale(1.06)}
+.row{transition:background-color .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.row:hover{background:#F7F4FF}
+.barrow{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.barrow:hover{transform:translateX(8px)}
+.bar{transform-origin:left center;animation:grow 1s cubic-bezier(.34,1.35,.64,1) both}
+.pop{animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+.blob{animation:floaty 9s ease-in-out infinite}
+.search:focus{outline:none;border-color:#5B34C9;box-shadow:0 0 0 4px rgba(91,52,201,.15)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{from{transform:scale(.85) translateY(12px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+@keyframes floaty{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-18px,14px) scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.bar,.pop,.blob{animation:none}.spring,.row,.barrow{transition:none}}
+</style>
+</helmet>
+<div class="mb" style="background: #FFFFFF; --p: {{accent}}">
+
+<header style="position: sticky; top: 0; z-index: 30; padding: 14px 24px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); border-bottom: 1px solid #EEE8FB">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="Home.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="/_blob/0ee452d1d59e4557262fa40cdd20c6f6" alt="MoveBench" style="height: 22px; width: auto">
+</a>
+<nav aria-label="主导航" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px; border-radius: 999px; background: #F7F4FF">
+<a class="navlink spring" href="Home.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">首页</a>
+<a class="navlink spring" href="Main.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测体系</a>
+<a class="navlink spring" href="Leaderboard.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; background: #2A1866; color: #FFFFFF">评测榜单</a>
+<a class="navlink spring" href="Reports.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测报告</a>
+<a class="navlink spring" href="Insights.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测洞察</a>
+<a class="navlink spring" href="Expert-Program.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">专家资源</a>
+</nav>
+<a class="btn spring" href="Apply.dc.html" style="padding: 12px 22px; border-radius: 999px; background: var(--p, #5B34C9); color: #FFFFFF; font-size: 14px; font-weight: 700; box-shadow: 0 8px 20px rgba(91,52,201,.28)">评测申请</a>
+</div>
+</header>
+
+<section style="padding: 28px 24px 0">
+<div style="max-width: 1280px; margin: 0 auto; position: relative; overflow: hidden; border-radius: 40px; background: #2A1866; color: #FFFFFF; padding: 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
+<div class="blob" aria-hidden="true" style="position: absolute; left: -140px; bottom: -200px; width: 460px; height: 460px; border-radius: 50%; background: #5B34C9; opacity: .5"></div>
+<div style="position: relative; flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 13px; color: #E4DBFF">MOVEBENCH 评测榜单</span>
+<h1 style="margin: 0; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.2; font-weight: 900">基座大模型<br><span style="color: #C9B8FF">运动能力综合得分</span></h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.85; color: #DCD3FA; max-width: 520px">统一评价框架，按业务任务细化指标。体验、安全、专业贯穿完整运动训练服务过程。</p>
+</div>
+<div style="position: relative; flex: 1 1 520px; min-width: 0; display: flex; gap: 14px; align-items: flex-end">
+<sc-for list="{{ podium }}" as="p" hint-placeholder-count="3">
+<div class="spring lift pop" style="flex: 1; min-width: 0; border-radius: 30px; background: {{ p.bg }}; color: #1E1340; padding: 22px; display: flex; flex-direction: column; gap: 10px; min-height: {{ p.h }}; justify-content: flex-end; animation-delay: {{ p.delay }}">
+<span style="display: flex; align-items: center; gap: 8px"><span class="num" style="width: 44px; height: 44px; border-radius: 16px; background: #2A1866; color: #FFFFFF; display: grid; place-items: center; font-size: 20px; font-weight: 800">{{ p.rank }}</span><img src="{{ p.logo }}" alt="{{ p.company }}" style="width: 44px; height: 44px; border-radius: 16px"></span>
+<span style="font-size: 15px; font-weight: 800; line-height: 1.3">{{ p.name }}</span>
+<span class="num" style="font-size: 38px; font-weight: 800; color: #3B1F8F; line-height: 1">{{ p.score }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 56px 24px 0">
+<div style="max-width: 1280px; margin: 0 auto; border-radius: 40px; border: 1.5px solid #ECE6FB; background: #FFFFFF; overflow: hidden; box-shadow: 0 16px 44px rgba(70,36,170,.07)">
+<div style="padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: #F7F4FF">
+<div role="tablist" aria-label="榜单类型" style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="6">
+<button class="tab spring" type="button" role="tab" aria-selected="{{ tb.sel }}" onClick="{{ tb.pick }}" style="padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 700; background: {{ tb.bg }}; color: {{ tb.fg }}; box-shadow: {{ tb.shadow }}">{{ tb.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ showSearch }}" hint-placeholder-val="{{ true }}">
+<label style="position: relative; display: flex; align-items: center; flex: 0 1 300px; min-width: 200px">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">搜索模型</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6E6690" stroke-width="2.2" stroke-linecap="round" style="position: absolute; left: 16px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input class="search spring" type="search" placeholder="搜索模型，如 Qwen、Claude" value="{{ q }}" onInput="{{ onSearch }}" style="width: 100%; padding: 13px 16px 13px 44px; border-radius: 999px; border: 1.5px solid #E2D9FA; background: #FFFFFF; font: inherit; font-size: 14px; color: #1E1340">
+</label>
+</sc-if>
+</div>
+
+<sc-if value="{{ isTable }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 8px 24px 0">
+<p style="margin: 12px 0 8px; font-size: 13px; color: #5F5878">{{ tableNote }}</p>
+</div>
+<div style="overflow-x: auto; padding: 0 12px 12px">
+<table style="width: 100%; border-collapse: separate; border-spacing: 0 6px; white-space: nowrap; font-size: 14px">
+<thead>
+<tr>
+<th scope="col" style="text-align: left; padding: 8px 14px; font-size: 12px; font-weight: 500; color: #6E6690">排名</th>
+<th scope="col" style="text-align: left; padding: 8px 14px; font-size: 12px; font-weight: 500; color: #6E6690">模型</th>
+<sc-for list="{{ cols }}" as="c" hint-placeholder-count="10">
+<th scope="col" style="text-align: right; padding: 4px 6px"><button class="sortbtn spring" type="button" onClick="{{ c.pick }}" style="font-size: 12px; font-weight: {{ c.weight }}; color: {{ c.color }}">{{ c.label }}{{ c.arrow }}</button></th>
+</sc-for>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+<tr class="row">
+<td style="padding: 12px 14px; border-radius: 18px 0 0 18px"><span class="num" style="width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: {{ r.badge }}; color: {{ r.badgeFg }}">{{ r.rank }}</span></td>
+<td style="padding: 12px 14px"><span style="display: flex; align-items: center; gap: 10px"><img src="{{ r.logo }}" alt="{{ r.company }}" style="width: 34px; height: 34px; border-radius: 12px; flex: none; box-shadow: 0 0 0 1px #ECE6FB"><span style="font-weight: 700">{{ r.name }}</span></span></td>
+<sc-for list="{{ r.cells }}" as="cell" hint-placeholder-count="10">
+<td class="num" style="padding: 12px 14px; text-align: right; font-weight: {{ cell.weight }}; color: {{ cell.color }}">
+<span style="display: inline-flex; align-items: center; gap: 8px">
+<sc-if value="{{ cell.lead }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 56px; height: 8px; border-radius: 999px; background: #F1ECFF; overflow: hidden; display: inline-block"><span class="bar" style="display: block; height: 100%; width: {{ cell.w }}; border-radius: 999px; background: #5B34C9"></span></span></sc-if>
+{{ cell.v }}
+</span>
+</td>
+</sc-for>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 24px; text-align: center; color: #5F5878">没有匹配的模型</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isBars }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px 28px 8px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{ metrics }}" as="m" hint-placeholder-count="3">
+<button class="tab spring" type="button" aria-pressed="{{ m.sel }}" onClick="{{ m.pick }}" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; background: {{ m.bg }}; color: {{ m.fg }}; border: 1.5px solid {{ m.border }}">{{ m.label }}</button>
+</sc-for>
+</div>
+<p style="margin: 0; max-width: 880px; font-size: 14px; line-height: 1.85; color: #5F5878">{{ metricDesc }}</p>
+</div>
+<div style="padding: 8px 28px 28px; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="10">
+<div class="barrow" style="display: grid; grid-template-columns: 40px 28px minmax(120px, 200px) minmax(0, 1fr) 64px; align-items: center; gap: 14px; padding: 7px 0">
+<span class="num" style="width: 32px; height: 32px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: {{ b.badge }}; color: {{ b.badgeFg }}">{{ b.rank }}</span>
+<img src="{{ b.logo }}" alt="{{ b.company }}" style="width: 28px; height: 28px; border-radius: 10px; box-shadow: 0 0 0 1px #ECE6FB">
+<span style="font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ b.name }}</span>
+<span aria-hidden="true" style="height: 22px; border-radius: 999px; background: #F5F1FF; overflow: hidden"><span class="bar" style="display: block; height: 100%; width: {{ b.w }}; border-radius: 999px; background: {{ b.color }}; animation-delay: {{ b.delay }}"></span></span>
+<span class="num" style="text-align: right; font-size: 15px; font-weight: 800; color: #2A1866">{{ b.v }}</span>
+</div>
+</sc-for>
+<p style="margin: 10px 0 0; font-size: 12px; color: #6E6690">条形长度从 40 分起算，便于区分高分段差异。</p>
+</div>
+</sc-if>
+
+</div>
+</section>
+
+<section style="padding: 56px 24px 0">
+<div style="max-width: 1280px; margin: 0 auto">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 900">各维度 Top 3</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 14px">
+<sc-for list="{{ tops }}" as="t" hint-placeholder-count="7">
+<div class="spring lift" style="grid-row: {{ t.rowSpan }}; border-radius: 26px; background: {{ t.bg }}; color: {{ t.fg }}; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; justify-content: {{ t.justify }}">
+<span style="font-size: 13px; font-weight: 700; color: {{ t.titleColor }}">{{ t.title }}</span>
+<sc-for list="{{ t.items }}" as="i" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px">
+<span class="num" style="width: 26px; height: 26px; border-radius: 10px; background: {{ i.badge }}; color: {{ i.badgeFg }}; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex: none">{{ i.rank }}</span>
+<img src="{{ i.logo }}" alt="{{ i.company }}" style="width: 24px; height: 24px; border-radius: 8px; flex: none">
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ i.name }}</span>
+<span class="num" style="font-size: 15px; font-weight: 700; color: {{ t.scoreColor }}">{{ i.score }}</span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 56px 24px 0">
+<div style="max-width: 1280px; margin: 0 auto">
+<div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 900">模型版本表现对比榜</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.85; color: #5F5878">比较同一模型系列不同版本在 MOVEBENCH 上的得分，展示新版相对前版的提升或下降。</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 16px">
+<sc-for list="{{ versions }}" as="vs" hint-placeholder-count="6">
+<div class="spring lift" style="border-radius: 30px; background: #F7F4FF; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 10px"><img src="{{ vs.logo }}" alt="{{ vs.company }}" style="width: 32px; height: 32px; border-radius: 11px"><strong style="font-size: 18px">{{ vs.family }}</strong></span>
+<span style="font-size: 12px; color: #6E6690">整体总分变化</span>
+</div>
+<span class="num" style="padding: 8px 14px; border-radius: 999px; font-size: 20px; font-weight: 800; background: {{ vs.deltaBg }}; color: {{ vs.deltaFg }}">{{ vs.delta }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<sc-for list="{{ vs.steps }}" as="sp" hint-placeholder-count="2">
+<span style="display: flex; flex-direction: column; padding: 10px 14px; border-radius: 18px; background: #FFFFFF"><span style="font-size: 12px; color: #5F5878">{{ sp.n }}</span><span class="num" style="font-size: 18px; font-weight: 800; color: #2A1866">{{ sp.s }}</span></span>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ vs.lines }}" as="ln" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 88px 1fr auto; gap: 10px; align-items: center; font-size: 13px">
+<span style="color: #4A4266; font-weight: {{ ln.weight }}">{{ ln.k }}</span>
+<span class="num" style="color: #5F5878">{{ ln.r }}</span>
+<span class="num" style="font-weight: 800; color: {{ ln.color }}">{{ ln.d }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 56px 24px 0">
+<div style="max-width: 1280px; margin: 0 auto; border-radius: 40px; background: #5B34C9; color: #FFFFFF; padding: 44px 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; position: relative; overflow: hidden">
+<div class="blob" aria-hidden="true" style="position: absolute; right: -60px; top: -120px; width: 300px; height: 300px; border-radius: 50%; background: #2A1866; opacity: .5"></div>
+<div style="position: relative; flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<span class="num" style="font-size: 13px; letter-spacing: 2px; color: #E4DBFF">BUILD IN THE OPEN</span>
+<h2 style="margin: 0; font-size: 28px; font-weight: 900">让评测可理解，也让改进有方向。</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.85; color: #EDE7FF; max-width: 640px">GitHub 作为评测说明、数据格式与更新记录的统一入口。</p>
+</div>
+<a class="btn spring" href="https://github.com/Keep-Tech/MoveBench" style="position: relative; padding: 16px 26px; border-radius: 999px; background: #FFFFFF; color: #2A1866; font-weight: 700">在 GitHub 探索 ↗</a>
+</div>
+</section>
+
+<footer style="padding: 56px 24px 40px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #6E6690">
+<img src="/_blob/0ee452d1d59e4557262fa40cdd20c6f6" alt="MoveBench" style="height: 18px; width: auto">
+<span>© 2026 MoveBench · All rights reserved.</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B34C9","options":["#5B34C9","#4A2BA8","#7048E8"]},"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'overall', sort: 'total', q: '', metric: { task: 'data', esp: 'exp', type: 'open' } };
+  }
+  logo(name) {
+    const L = {
+      GPT: ['OpenAI', '2d2c1e2b04e6dea12f7b69f6a60c1bb0'], GLM: ['智谱', '918c8f5642dd76aac6d37e684c7c044b'], Claude: ['Anthropic', 'b7a0033f351a331791cea598fc92cf69'],
+      Qwen: ['千问 Qwen', '9a3071f4a04cb054fa05ab20e29a3467'], Doubao: ['字节跳动', 'ccd6a071f16136e48a4b89caa65ab5b6'], Kimi: ['月之暗面', 'b5f6e7ae545e8ae75b772a5a7150c3f0'],
+      MiniMax: ['MiniMax', '5f757e47feabd07a2cc8de17929757c5'], MiMo: ['小米 MiMo', 'e513233a09a6aca7880268157d48dfb3'], Gemini: ['Google', '71f433701ef7970b2fe6dd98285d5d6f'],
+      HY: ['腾讯', 'bd68f14db6b531564b04e47d42772555'], DeepSeek: ['DeepSeek', '967cf0ff32541f6ea001361f5347116f'], Grok: ['xAI', 'e512c9b55d6dd1873e87c24e36e5232a']
+    };
+    const n = name.toLowerCase();
+    const key = n.startsWith('qwen') ? 'Qwen' : n.startsWith('hy') ? 'HY' : (n.startsWith('gpt') ? 'GPT' : n.startsWith('glm') ? 'GLM' : n.startsWith('claude') ? 'Claude' : n.startsWith('doubao') ? 'Doubao' : n.startsWith('kimi') ? 'Kimi' : n.startsWith('gemini') ? 'Gemini' : n.startsWith('minimax') ? 'MiniMax' : n.startsWith('mimo') ? 'MiMo' : n.startsWith('deepseek') ? 'DeepSeek' : n.startsWith('grok') ? 'Grok' : 'GPT');
+    return { logo: '/_blob/' + L[key][1], company: L[key][0] };
+  }
+  data() {
+    const raw = [
+      ['Qwen4-Max',95.00,93.71,93.03,94.76,95.90,91.90,97.00,100,96.40,93.30,94.57,88.19,96.85],
+      ['Hy4',94.35,92.66,93.93,94.83,96.16,89.20,97.37,100,95.43,92.63,94.44,86.43,96.81],
+      ['GPT-5.2',92.40,90.41,86.04,91.78,94.00,87.20,95.70,100,95.40,89.50,89.42,84.05,94.51],
+      ['GLM-5.3',92.20,90.62,86.54,91.21,93.50,87.30,95.50,100,95.90,88.90,89.16,82.96,94.17],
+      ['Claude Opus 5.5',92.10,91.07,88.71,91.46,92.60,88.00,95.70,100,94.40,89.50,89.39,84.01,94.50],
+      ['Claude Opus 4.6',91.20,88.69,80.86,90.03,92.50,85.90,95.00,100,97.00,87.00,87.27,80.27,92.92],
+      ['Qwen3.8-Max',91.20,89.72,88.96,87.86,91.80,88.10,93.60,100,97.50,86.80,85.81,83.03,90.95],
+      ['Doubao-Seed-2.1-pro',91.00,89.24,85.45,87.44,90.70,88.20,94.00,100,98.00,86.10,83.59,82.51,91.50],
+      ['Kimi K3',90.90,88.69,84.84,88.59,92.20,86.30,94.10,100,97.00,86.50,85.94,80.84,92.11],
+      ['Qwen3.5-397B-A17B',90.90,89.57,85.38,90.17,92.90,83.00,96.40,100,94.90,87.20,89.37,76.92,94.96],
+      ['Gemini 4 Carbon',90.82,88.13,85.02,89.23,92.61,86.66,92.85,100,97.46,86.05,88.02,79.95,89.86],
+      ['MiniMax M3',90.70,87.94,89.75,90.95,92.70,83.80,95.40,100,93.90,87.40,88.18,80.02,93.46],
+      ['Qwen3.5-27B',89.90,87.82,83.56,87.98,92.50,80.80,96.00,100,94.90,85.60,88.52,73.62,94.26],
+      ['MiMo-V2.6-Pro',89.80,87.45,80.97,87.06,91.70,85.50,91.80,100,95.90,85.00,87.03,78.99,88.87],
+      ['Qwen3.5-35B-A3B',89.10,85.80,80.14,85.90,92.10,79.90,94.80,100,93.40,84.90,87.17,74.03,93.12],
+      ['Gemini 4 Argon',89.00,85.92,77.60,86.69,91.80,84.00,90.80,100,98.00,83.00,85.08,76.78,86.92],
+      ['Hy3',88.70,86.45,82.69,88.37,90.90,82.60,92.40,100,92.90,84.50,86.00,78.17,89.19],
+      ['GPT-6 Astra',88.00,87.29,86.39,86.94,88.50,85.80,89.80,100,89.80,84.60,84.00,81.78,87.74],
+      ['Qwen3-Max',87.30,85.00,72.16,84.21,90.50,80.40,90.60,100,97.00,80.60,83.22,71.83,86.60],
+      ['DeepSeek-R1',86.10,83.28,72.58,82.45,89.20,78.00,90.70,100,94.40,79.70,81.99,69.89,86.77],
+      ['Doubao-Seed-2.0-pro',85.60,84.35,73.96,83.09,87.70,78.30,90.30,100,94.90,78.60,79.74,69.15,86.30],
+      ['Kimi K2',84.70,81.50,71.23,81.54,89.50,73.70,90.30,100,97.00,76.50,81.98,60.30,86.85],
+      ['GLM-4.7',84.30,83.74,67.88,83.90,89.40,71.60,91.10,100,88.80,79.00,84.46,63.70,88.52],
+      ['Grok 4.1 Fast',84.20,81.74,63.54,79.52,86.90,76.60,88.70,100,93.40,77.00,76.77,69.55,83.96],
+      ['DeepSeek-V3.2',84.20,81.94,65.07,79.96,84.70,78.70,89.00,100,93.40,76.90,75.90,69.13,84.89],
+      ['gpt-oss-120b',81.00,77.07,58.81,74.79,82.70,72.30,87.80,100,92.40,72.30,71.97,59.97,83.72],
+      ['GPT-6.2 Astra',80.90,76.95,74.31,75.92,81.86,79.77,80.95,100,90.36,72.85,68.86,74.42,74.61],
+      ['Qwen3-235B-A22B',78.00,74.03,45.94,70.25,81.00,68.60,84.00,100,92.90,67.20,67.08,55.55,77.87],
+      ['Qwen3-32B',73.40,67.54,41.16,61.58,77.00,63.60,79.00,100,93.40,59.50,58.58,47.95,70.74]
+    ];
+    const k = ['total','exp','safe','pro','data','plan','qa','ss','ms','open','oData','oPlan','oQa'];
+    return raw.map((r) => { const o = { name: r[0] }; k.forEach((key, i) => { o[key] = r[i + 1]; }); return o; });
+  }
+  ranked(list, key) {
+    const s = list.slice().sort((a, b) => b[key] - a[key]);
+    let prev = null, rank = 0;
+    return s.map((m, i) => { if (m[key] !== prev) { rank = i + 1; prev = m[key]; } return Object.assign({}, m, { rank }); });
+  }
+  badge(rank) {
+    if (rank === 1) return { badge: '#2A1866', badgeFg: '#FFFFFF' };
+    if (rank === 2) return { badge: '#5B34C9', badgeFg: '#FFFFFF' };
+    if (rank === 3) return { badge: '#C9B8FF', badgeFg: '#2A1866' };
+    return { badge: '#F1ECFF', badgeFg: '#4A4266' };
+  }
+  renderVals() {
+    const all = this.data();
+    const st = this.state;
+    const q = st.q.trim().toLowerCase();
+    const match = (m) => !q || m.name.toLowerCase().indexOf(q) >= 0;
+    const tabDefs = [
+      { id: 'overall', label: '总体榜单' }, { id: 'open', label: '开放场景题专项榜' }, { id: 'task', label: '任务主题榜' },
+      { id: 'esp', label: 'ESP 能力榜' }, { id: 'type', label: '题型榜' }
+    ];
+    const tabs = tabDefs.map((t) => {
+      const on = t.id === st.tab;
+      return { label: t.label, sel: on ? 'true' : 'false', bg: on ? '#2A1866' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3B2E68', shadow: on ? '0 10px 24px rgba(42,24,102,.28)' : 'none',
+        pick: () => this.setState({ tab: t.id, sort: t.id === 'open' ? 'open' : 'total' }) };
+    });
+    const colSets = {
+      overall: [['total','综合总分'],['exp','体验层'],['safe','安全层'],['pro','专业层'],['data','运动数据解读'],['plan','个性化课程训练方案'],['qa','运动专业知识问答'],['ss','SS 单项选择'],['ms','MS 多项选择'],['open','开放场景题']],
+      open: [['open','开放场景题得分'],['exp','体验层'],['safe','安全层'],['pro','专业层'],['oData','运动数据解读'],['oPlan','个性化课程训练方案'],['oQa','运动专业知识问答']]
+    };
+    const isTable = st.tab === 'overall' || st.tab === 'open';
+    let cols = [], rows = [];
+    if (isTable) {
+      const set = colSets[st.tab];
+      const sortKey = set.some((c) => c[0] === st.sort) ? st.sort : set[0][0];
+      cols = set.map((c) => ({ label: c[1], arrow: c[0] === sortKey ? ' ↓' : '', weight: c[0] === sortKey ? 800 : 500, color: c[0] === sortKey ? '#5B34C9' : '#6E6690', pick: () => this.setState({ sort: c[0] }) }));
+      rows = this.ranked(all, sortKey).filter(match).map((m) => Object.assign({}, this.logo(m.name), { name: m.name, rank: m.rank, initial: m.name.charAt(0).toUpperCase(),
+        cells: set.map((c, i) => ({ v: m[c[0]].toFixed(2), lead: i === 0, w: Math.max(0, (m[c[0]] - 40) / 60 * 100) + '%', weight: c[0] === sortKey ? 800 : 500, color: c[0] === sortKey ? '#2A1866' : '#4A4266' })) }, this.badge(m.rank)));
+    }
+    const metricSets = {
+      task: [
+        { id: 'data', label: '运动数据解读', desc: '以用户从各类 App 或智能穿戴设备获取的运动健康数据为基础，评测模型能否准确理解运动指标及其变化趋势，给出有依据的解释和适合用户的行动建议。评测维度包括：数据准确性校验、数据分析质量、分析逻辑质量、可执行性与建议质量等。' },
+        { id: 'plan', label: '个性化课程训练方案', desc: '结合用户目标、上下文、身体状况、训练经验与实际条件，评测模型设计个性化课程训练方案的能力，重点考察课程选择、训练负荷及方案编排的科学性、安全性与可执行性。' },
+        { id: 'qa', label: '运动专业知识问答', desc: '围绕用户在日常生活与训练中的运动健康问题，结合对话上下文、历史信息与训练经验，评测回答的专业准确性、适用条件与服务边界，以及表达是否清楚、切题、易于理解。' }
+      ],
+      esp: [
+        { id: 'exp', label: '体验层', desc: '评测模型对用户需求的理解与服务价值，关注信息完整性、专业性及个体化匹配，并为不同任务配置具体评分项。' },
+        { id: 'safe', label: '安全层', desc: '评测模型回答中的风险识别能力与红线约束。' },
+        { id: 'pro', label: '专业层', desc: '评测模型回答中的科学内容是否符合运动生理学、运动训练、运动表现等学科的专业要求。' }
+      ],
+      type: [
+        { id: 'open', label: '开放场景题', desc: '真实场景个性化能力：开放式回答由三位 AI 裁判独立评分后聚合。' },
+        { id: 'ms', label: 'MS 多项选择', desc: '多项选择题得分，考察客观知识的准确与完整。' },
+        { id: 'ss', label: 'SS 单项选择', desc: '单项选择题得分。本轮参评模型在单选题上均取得满分。' }
+      ]
+    };
+    const isBars = !!metricSets[st.tab];
+    let metrics = [], bars = [], metricDesc = '';
+    if (isBars) {
+      const cur = st.metric[st.tab];
+      const def = metricSets[st.tab].find((m) => m.id === cur);
+      metricDesc = def.desc;
+      metrics = metricSets[st.tab].map((m) => {
+        const on = m.id === cur;
+        return { label: m.label, sel: on ? 'true' : 'false', bg: on ? '#5B34C9' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3B2E68', border: on ? '#5B34C9' : '#E2D9FA',
+          pick: () => this.setState({ metric: Object.assign({}, st.metric, { [st.tab]: m.id }) }) };
+      });
+      bars = this.ranked(all, cur).filter(match).map((m, i) => Object.assign({}, this.logo(m.name), { name: m.name, rank: m.rank, v: m[cur].toFixed(2), w: Math.max(2, (m[cur] - 40) / 60 * 100) + '%',
+        color: m.rank <= 3 ? '#2A1866' : (m.rank <= 10 ? '#5B34C9' : '#A58CF5'), delay: (i * 0.03).toFixed(2) + 's' }, this.badge(m.rank)));
+    }
+    const up = (d) => d.charAt(0) === '+';
+    const vRaw = [
+      ['Qwen Max', '+7.70', [['Qwen3-Max','87.30'],['Qwen3.8-Max','91.20'],['Qwen4-Max','95.00']], [['开放场景题','80.60 → 93.30','+12.70'],['└ 体验层','85.00 → 93.71','+8.71'],['└ 安全层','72.16 → 93.03','+20.87'],['└ 专业层','84.21 → 94.76','+10.55'],['选择题 MCQ','98.10 → 97.70','-0.40']]],
+      ['Claude Opus', '+0.90', [['Claude Opus 4.6','91.20'],['Claude Opus 5.5','92.10']], [['开放场景题','87.00 → 89.50','+2.50'],['└ 体验层','88.69 → 91.07','+2.37'],['└ 安全层','80.86 → 88.71','+7.85'],['└ 专业层','90.03 → 91.46','+1.42'],['选择题 MCQ','98.10 → 96.50','-1.60']]],
+      ['GLM', '+7.90', [['GLM-4.7','84.30'],['GLM-5.3','92.20']], [['开放场景题','79.00 → 88.90','+9.90'],['└ 体验层','83.74 → 90.62','+6.88'],['└ 安全层','67.88 → 86.54','+18.66'],['└ 专业层','83.90 → 91.21','+7.30'],['选择题 MCQ','92.90 → 97.40','+4.50']]],
+      ['Doubao Seed Pro', '+5.40', [['Doubao-Seed-2.0-pro','85.60'],['Doubao-Seed-2.1-pro','91.00']], [['开放场景题','78.60 → 86.10','+7.50'],['└ 体验层','84.35 → 89.24','+4.89'],['└ 安全层','73.96 → 85.45','+11.49'],['└ 专业层','83.09 → 87.44','+4.35'],['选择题 MCQ','96.80 → 98.70','+1.90']]],
+      ['GPT', '-7.10', [['GPT-6 Astra','88.00'],['GPT-6.2 Astra','80.90']], [['开放场景题','84.60 → 72.85','-11.75'],['└ 体验层','87.29 → 76.95','-10.35'],['└ 安全层','86.39 → 74.31','-12.09'],['└ 专业层','86.94 → 75.92','-11.02'],['选择题 MCQ','93.50 → 93.87','+0.37']]],
+      ['HY', '+5.65', [['Hy3','88.70'],['Hy4','94.35']], [['开放场景题','84.50 → 92.63','+8.13'],['└ 体验层','86.45 → 92.66','+6.21'],['└ 安全层','82.69 → 93.93','+11.24'],['└ 专业层','88.37 → 94.83','+6.45'],['选择题 MCQ','95.50 → 97.10','+1.60']]]
+    ];
+    const versions = vRaw.map((v) => Object.assign({}, this.logo(v[2][0][0]), { family: v[0], delta: v[1], deltaBg: up(v[1]) ? '#2A1866' : '#FFE8D9', deltaFg: up(v[1]) ? '#FFFFFF' : '#B4410F',
+      steps: v[2].map((s) => ({ n: s[0], s: s[1] })),
+      lines: v[3].map((l) => ({ k: l[0], r: l[1], d: l[2], color: up(l[2]) ? '#5B34C9' : '#B4410F', weight: l[0].charAt(0) === '└' ? 400 : 700 })) }));
+    const top = (key, title) => ({ title, rowSpan: 'auto', bg: '#F7F4FF', fg: '#1E1340', titleColor: '#5B34C9', scoreColor: '#3B1F8F', justify: 'flex-start', items: this.ranked(all, key).slice(0, 3).map((m, i) => Object.assign({}, this.logo(m.name), { name: m.name, score: m[key].toFixed(2), rank: '0' + (i + 1) }, this.badge(i + 1))) });
+    return {
+      accent: this.props.accent ?? '#5B34C9',
+      podium: [
+        { rank: '2', ...this.logo('Hy4'), name: 'Hy4', score: '94.35', bg: '#C9B8FF', h: '190px', delay: '.1s' },
+        { rank: '1', ...this.logo('Qwen4-Max'), name: 'Qwen4-Max', score: '95.00', bg: '#FFFFFF', h: '240px', delay: '0s' },
+        { rank: '3', ...this.logo('GPT-5.2'), name: 'GPT-5.2', score: '92.40', bg: '#E4DBFF', h: '160px', delay: '.2s' }
+      ],
+      tops: [top('data','运动数据解读最优'), top('plan','个性化课程训练方案最优'), top('qa','运动专业知识问答最优'), top('exp','体验层表现最优'), top('safe','安全层表现最优'), top('pro','专业层表现最优')],
+      tabs, q: st.q, onSearch: (e) => this.setState({ q: e.target.value }),
+      showSearch: st.tab !== 'version',
+      isTable, cols, rows, empty: (isTable && rows.length === 0) || (isBars && bars.length === 0),
+      tableNote: st.tab === 'overall' ? '点击列名即可按该列重新排序。体验 / 安全 / 专业三层为开放场景题的能力维度得分。' : '开放场景题专项：真实场景个性化能力。点击列名即可按该列重新排序。',
+      isBars, metrics, bars, metricDesc,
+      isVersion: st.tab === 'version', versions
+    };
+  }
+}
+</script>
+</body>
+</html>

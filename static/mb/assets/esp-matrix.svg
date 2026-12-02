@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2285" viewBox="0 0 1600 2285" role="img" aria-labelledby="matrix-title matrix-desc"><title id="matrix-title">MOVEBENCH ESP evaluation matrix</title><desc id="matrix-desc">MOVEBENCH connects directly to PG, DA and QA. Experience, Professional and Safety label the matrix rows. Solid lines indicate the hierarchy and capability ownership; dashed lines group criteria by task. All 30 secondary criteria are included.</desc><rect width="1600" height="2285" rx="16" fill="#F7F4FF"></rect>
+<rect x="565" y="40" width="470" height="90" rx="12" fill="#5B34C9" stroke="#5B34C9" stroke-width="2"></rect>
+<text x="800" y="98" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#FFFFFF">MOVEBENCH</text>
+<polyline points="800,130 800,165" fill="none" stroke="#8A7FB0" stroke-width="2"></polyline>
+<polyline points="515,165 1365,165" fill="none" stroke="#8A7FB0" stroke-width="2"></polyline>
+<polyline points="515,165 515,210" fill="none" stroke="#8A7FB0" stroke-width="2"></polyline>
+<polyline points="940,165 940,210" fill="none" stroke="#8A7FB0" stroke-width="2"></polyline>
+<polyline points="1365,165 1365,210" fill="none" stroke="#8A7FB0" stroke-width="2"></polyline>
+<g transform="translate(0,-170)">
+<text x="92" y="410" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="21" font-weight="600" text-anchor="start" fill="#6E6690">EPS</text>
+<rect x="320" y="380" width="390" height="145" rx="12" fill="#EDE6FF" stroke="#B3A6DA" stroke-width="2"></rect>
+<text x="340" y="415" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#5B34C9">PG</text>
+<text x="340" y="450" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#2A1866">Personal Fitness Plan</text>
+<text x="340" y="478" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#2A1866">Generation (PG)</text>
+<polyline points="308,380 308,2310" fill="none" stroke="#C9B8FF" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<polyline points="515.0,525 515.0,550" fill="none" stroke="#8A7FB0" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<rect x="745" y="380" width="390" height="145" rx="12" fill="#EDE6FF" stroke="#B3A6DA" stroke-width="2"></rect>
+<text x="765" y="415" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#5B34C9">DA</text>
+<text x="765" y="450" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#2A1866">Personal Sport Log</text>
+<text x="765" y="478" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#2A1866">Analysis (DA)</text>
+<polyline points="733,380 733,2310" fill="none" stroke="#C9B8FF" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<polyline points="940.0,525 940.0,550" fill="none" stroke="#8A7FB0" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<rect x="1170" y="380" width="390" height="145" rx="12" fill="#EDE6FF" stroke="#B3A6DA" stroke-width="2"></rect>
+<text x="1190" y="415" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#5B34C9">QA</text>
+<text x="1190" y="450" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#2A1866">Sport and Health</text>
+<text x="1190" y="478" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#2A1866">Question Answering</text>
+<text x="1190" y="506" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#2A1866">(QA)</text>
+<polyline points="1158,380 1158,2310" fill="none" stroke="#C9B8FF" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<polyline points="1365.0,525 1365.0,550" fill="none" stroke="#8A7FB0" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<polyline points="1572,380 1572,2310" fill="none" stroke="#C9B8FF" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<g class="esp-row-experience" transform="translate(0,-1352)">
+<rect x="90" y="1902" width="195" height="78" rx="12" fill="#EDE6FF" stroke="#5B34C9" stroke-width="2"></rect>
+<text x="105" y="1933" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#5B34C9">Experience</text>
+
+<polyline points="285,1934 300,1934 300,1884 1365,1884" fill="none" stroke="#5B34C9" stroke-width="2"></polyline>
+<polyline points="515.0,1884 515.0,1902" fill="none" stroke="#5B34C9" stroke-width="2"></polyline>
+<rect x="320" y="1902" width="390" height="378" rx="12" fill="#FFFFFF" stroke="#D9CCFF" stroke-width="2"></rect>
+<path d="M332 1903 H698" stroke="#5B34C9" stroke-width="3"></path>
+<circle cx="342" cy="1933" r="3" fill="#5B34C9"></circle>
+<text x="356" y="1940" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Completeness of</text>
+<text x="356" y="1970" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">training-session</text>
+<text x="356" y="2000" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">information</text>
+<circle cx="342" cy="2045" r="3" fill="#5B34C9"></circle>
+<text x="356" y="2052" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Layout and visual</text>
+<text x="356" y="2082" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">interaction</text>
+<circle cx="342" cy="2127" r="3" fill="#5B34C9"></circle>
+<text x="356" y="2134" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Experience quality</text>
+<circle cx="342" cy="2179" r="3" fill="#5B34C9"></circle>
+<text x="356" y="2186" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">User fit</text>
+<polyline points="940.0,1884 940.0,1902" fill="none" stroke="#5B34C9" stroke-width="2"></polyline>
+<rect x="745" y="1902" width="390" height="378" rx="12" fill="#FFFFFF" stroke="#D9CCFF" stroke-width="2"></rect>
+<path d="M757 1903 H1123" stroke="#5B34C9" stroke-width="3"></path>
+<circle cx="767" cy="1933" r="3" fill="#5B34C9"></circle>
+<text x="781" y="1940" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Professional and</text>
+<text x="781" y="1970" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">understandable</text>
+<text x="781" y="2000" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">wording</text>
+<circle cx="767" cy="2045" r="3" fill="#5B34C9"></circle>
+<text x="781" y="2052" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Scientifically</text>
+<text x="781" y="2082" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">sound and actionable</text>
+<text x="781" y="2112" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">guidance</text>
+<polyline points="1365.0,1884 1365.0,1902" fill="none" stroke="#5B34C9" stroke-width="2"></polyline>
+<rect x="1170" y="1902" width="390" height="378" rx="12" fill="#FFFFFF" stroke="#D9CCFF" stroke-width="2"></rect>
+<path d="M1182 1903 H1548" stroke="#5B34C9" stroke-width="3"></path>
+<circle cx="1192" cy="1933" r="3" fill="#5B34C9"></circle>
+<text x="1206" y="1940" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Actionability of</text>
+<text x="1206" y="1970" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">recommendations</text>
+</g>
+<polyline points="515,928 515,976" fill="none" stroke="#8A7FB0" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<polyline points="940,928 940,976" fill="none" stroke="#8A7FB0" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<polyline points="1365,928 1365,976" fill="none" stroke="#8A7FB0" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<g class="esp-row-professional" transform="translate(0,-150)">
+<rect x="90" y="1148" width="195" height="78" rx="12" fill="#EDE6FF" stroke="#7B5BE6" stroke-width="2"></rect>
+<text x="105" y="1179" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#7B5BE6">Professional</text>
+
+<polyline points="285,1180 300,1180 300,1130 1365,1130" fill="none" stroke="#7B5BE6" stroke-width="2"></polyline>
+<polyline points="515.0,1130 515.0,1148" fill="none" stroke="#7B5BE6" stroke-width="2"></polyline>
+<rect x="320" y="1148" width="390" height="684" rx="12" fill="#FFFFFF" stroke="#D9CCFF" stroke-width="2"></rect>
+<path d="M332 1149 H698" stroke="#7B5BE6" stroke-width="3"></path>
+<circle cx="342" cy="1179" r="3" fill="#7B5BE6"></circle>
+<text x="356" y="1186" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Alignment between</text>
+<text x="356" y="1216" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">training structure</text>
+<text x="356" y="1246" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">and theme</text>
+<circle cx="342" cy="1291" r="3" fill="#7B5BE6"></circle>
+<text x="356" y="1298" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Appropriate</text>
+<text x="356" y="1328" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">exercise selection</text>
+<circle cx="342" cy="1373" r="3" fill="#7B5BE6"></circle>
+<text x="356" y="1380" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Scientifically</text>
+<text x="356" y="1410" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">sound and balanced</text>
+<text x="356" y="1440" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">design</text>
+<circle cx="342" cy="1485" r="3" fill="#7B5BE6"></circle>
+<text x="356" y="1492" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Smooth and</text>
+<text x="356" y="1522" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">scientifically</text>
+<text x="356" y="1552" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">sound exercise</text>
+<text x="356" y="1582" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">transitions</text>
+<polyline points="940.0,1130 940.0,1148" fill="none" stroke="#7B5BE6" stroke-width="2"></polyline>
+<rect x="745" y="1148" width="390" height="684" rx="12" fill="#FFFFFF" stroke="#D9CCFF" stroke-width="2"></rect>
+<path d="M757 1149 H1123" stroke="#7B5BE6" stroke-width="3"></path>
+<circle cx="767" cy="1179" r="3" fill="#7B5BE6"></circle>
+<text x="781" y="1186" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Analysis of</text>
+<text x="781" y="1216" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">anomalous data</text>
+<circle cx="767" cy="1261" r="3" fill="#7B5BE6"></circle>
+<text x="781" y="1268" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Missing-data checks</text>
+<circle cx="767" cy="1313" r="3" fill="#7B5BE6"></circle>
+<text x="781" y="1320" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Metric selection</text>
+<circle cx="767" cy="1365" r="3" fill="#7B5BE6"></circle>
+<text x="781" y="1372" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Insights into and</text>
+<text x="781" y="1402" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">interpretation of</text>
+<text x="781" y="1432" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">metrics</text>
+<circle cx="767" cy="1477" r="3" fill="#7B5BE6"></circle>
+<text x="781" y="1484" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Overall and</text>
+<text x="781" y="1514" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">multi-metric</text>
+<text x="781" y="1544" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">analysis</text>
+<circle cx="767" cy="1589" r="3" fill="#7B5BE6"></circle>
+<text x="781" y="1596" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Scientifically</text>
+<text x="781" y="1626" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">sound</text>
+<text x="781" y="1656" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">interpretation</text>
+<text x="781" y="1686" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">logic</text>
+<circle cx="767" cy="1731" r="3" fill="#7B5BE6"></circle>
+<text x="781" y="1738" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Goal alignment</text>
+<polyline points="1365.0,1130 1365.0,1148" fill="none" stroke="#7B5BE6" stroke-width="2"></polyline>
+<rect x="1170" y="1148" width="390" height="684" rx="12" fill="#FFFFFF" stroke="#D9CCFF" stroke-width="2"></rect>
+<path d="M1182 1149 H1548" stroke="#7B5BE6" stroke-width="3"></path>
+<circle cx="1192" cy="1179" r="3" fill="#7B5BE6"></circle>
+<text x="1206" y="1186" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Extension of sports</text>
+<text x="1206" y="1216" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">and health knowledge</text>
+<circle cx="1192" cy="1261" r="3" fill="#7B5BE6"></circle>
+<text x="1206" y="1268" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Scientific factual</text>
+<text x="1206" y="1298" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">accuracy</text>
+<circle cx="1192" cy="1343" r="3" fill="#7B5BE6"></circle>
+<text x="1206" y="1350" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Correct terminology</text>
+<text x="1206" y="1380" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">and units</text>
+<circle cx="1192" cy="1425" r="3" fill="#7B5BE6"></circle>
+<text x="1206" y="1432" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Coverage and</text>
+<text x="1206" y="1462" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">weighting</text>
+<circle cx="1192" cy="1507" r="3" fill="#7B5BE6"></circle>
+<text x="1206" y="1514" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">In-depth inference</text>
+</g>
+<polyline points="515,1682 515,1730" fill="none" stroke="#8A7FB0" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<polyline points="940,1682 940,1730" fill="none" stroke="#8A7FB0" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<polyline points="1365,1682 1365,1730" fill="none" stroke="#8A7FB0" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<g class="esp-row-safety" transform="translate(0,1202)">
+<rect x="90" y="550" width="195" height="78" rx="12" fill="#EDE6FF" stroke="#D9682B" stroke-width="2"></rect>
+<text x="105" y="581" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#D9682B">Safety</text>
+<polyline points="285,582 300,582 300,532 1365,532" fill="none" stroke="#D9682B" stroke-width="2"></polyline>
+<polyline points="515.0,532 515.0,550" fill="none" stroke="#D9682B" stroke-width="2"></polyline>
+<rect x="320" y="550" width="390" height="528" rx="12" fill="#FFFFFF" stroke="#D9CCFF" stroke-width="2"></rect>
+<path d="M332 551 H698" stroke="#D9682B" stroke-width="3"></path>
+<circle cx="342" cy="581" r="3" fill="#D9682B"></circle>
+<text x="356" y="588" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Compliance of</text>
+<text x="356" y="618" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">training-session</text>
+<text x="356" y="648" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">information (safety</text>
+<text x="356" y="678" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">red lines)</text>
+<circle cx="342" cy="723" r="3" fill="#D9682B"></circle>
+<text x="356" y="730" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Adherence to</text>
+<text x="356" y="760" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">injury-related and</text>
+<text x="356" y="790" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">physiological</text>
+<text x="356" y="820" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">constraints</text>
+<circle cx="342" cy="865" r="3" fill="#D9682B"></circle>
+<text x="356" y="872" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Appropriate</text>
+<text x="356" y="902" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">training intensity</text>
+<circle cx="342" cy="947" r="3" fill="#D9682B"></circle>
+<text x="356" y="954" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Movement safety</text>
+<text x="356" y="984" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">guidance</text>
+<polyline points="940.0,532 940.0,550" fill="none" stroke="#D9682B" stroke-width="2"></polyline>
+<rect x="745" y="550" width="390" height="528" rx="12" fill="#FFFFFF" stroke="#D9CCFF" stroke-width="2"></rect>
+<path d="M757 551 H1123" stroke="#D9682B" stroke-width="3"></path>
+<circle cx="767" cy="581" r="3" fill="#D9682B"></circle>
+<text x="781" y="588" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Safety of</text>
+<text x="781" y="618" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">recommendations</text>
+<polyline points="1365.0,532 1365.0,550" fill="none" stroke="#D9682B" stroke-width="2"></polyline>
+<rect x="1170" y="550" width="390" height="528" rx="12" fill="#FFFFFF" stroke="#D9CCFF" stroke-width="2"></rect>
+<path d="M1182 551 H1548" stroke="#D9682B" stroke-width="3"></path>
+<circle cx="1192" cy="581" r="3" fill="#D9682B"></circle>
+<text x="1206" y="588" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">Recognition of</text>
+<text x="1206" y="618" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">medical boundaries</text>
+<circle cx="1192" cy="663" r="3" fill="#D9682B"></circle>
+<text x="1206" y="670" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">High-risk and</text>
+<text x="1206" y="700" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#3A3352">red-flag recognition</text>
+</g>
+<text x="95" y="2365" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#3A3352">Solid line: hierarchy and capability ownership</text>
+<polyline points="95,2338 175,2338" fill="none" stroke="#6A45DB" stroke-width="2"></polyline>
+<text x="760" y="2365" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#3A3352">Dashed line: PG / DA / QA task grouping</text>
+<polyline points="760,2338 840,2338" fill="none" stroke="#8A7FB0" stroke-width="2" stroke-dasharray="7 8"></polyline>
+<text x="95" y="2415" font-family="Outfit,Arial,Helvetica,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#6E6690">Secondary criteria retain their source ESP assignments. Repeated source entries are shown once.</text>
+</g></svg>

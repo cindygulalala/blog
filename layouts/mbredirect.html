@@ -1,0 +1,13 @@
+{{- /* 旧栏目页：跳转到新页面（front matter 中的 redirect） */ -}}
+{{- $to := .Params.redirect | relURL -}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>{{ .Title }}</title>
+<link rel="canonical" href="{{ .Params.redirect | absURL }}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ $to }}">
+</head>
+<body><p>页面已迁移，请访问 <a href="{{ $to }}">{{ $to }}</a>。</p></body>
+</html>

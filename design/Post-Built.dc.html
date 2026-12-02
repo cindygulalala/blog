@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MoveBench 是怎么从 0 到 1 搭出来的 · MoveBench</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Outfit:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#5B34C9}a:hover{color:#3B1F8F}
+.mb{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#1E1340;-webkit-font-smoothing:antialiased}
+.mb *{box-sizing:border-box}
+.mb p,.mb li,.mb span,.mb strong,.mb td,.mb h3,.mb h4,.mb div{text-wrap:pretty}
+.mb h1,.mb h2{text-wrap:balance}
+.num{font-family:"Outfit","Noto Sans SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.spring{transition:transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,background-color .3s ease,color .3s ease,border-color .3s ease}
+.lift:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(70,36,170,.14)}
+.btn{cursor:pointer;text-decoration:none}
+.btn:hover{transform:scale(1.05)}
+.btn:active{transform:scale(.95)}
+.navlink{text-decoration:none;color:#4A4266}
+.navlink:hover{background:#F1ECFF;color:#3B1F8F;transform:translateY(-2px)}
+.toc a{text-decoration:none;color:#4A4266}
+.toc a:hover{background:#F1ECFF;color:#3B1F8F;transform:translateX(4px)}
+.row:hover{background:#F7F4FF}
+.fig img:hover{transform:scale(1.01)}
+.pop{animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+.blob{animation:floaty 9s ease-in-out infinite}
+@keyframes pop{from{transform:scale(.94) translateY(14px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+@keyframes floaty{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-18px,14px) scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.pop,.blob{animation:none}.spring{transition:none}}
+</style>
+</helmet>
+<div class="mb" style="background: #FFFFFF">
+
+<header style="position: sticky; top: 0; z-index: 30; padding: 14px 24px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); border-bottom: 1px solid #EEE8FB">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="Home.dc.html" style="display: flex; align-items: center; text-decoration: none"><img src="/_blob/0ee452d1d59e4557262fa40cdd20c6f6" alt="MoveBench" style="height: 22px; width: auto"></a>
+<nav aria-label="主导航" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px; border-radius: 999px; background: #F7F4FF">
+<a class="navlink spring" href="Home.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">首页</a>
+<a class="navlink spring" href="Main.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测体系</a>
+<a class="navlink spring" href="Leaderboard.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测榜单</a>
+<a class="navlink spring" href="Reports.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测报告</a>
+<a class="navlink spring" href="Insights.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; background: #2A1866; color: #FFFFFF">评测洞察</a>
+<a class="navlink spring" href="Expert-Program.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">专家资源</a>
+</nav>
+<a class="btn spring" href="Apply.dc.html" style="padding: 12px 22px; border-radius: 999px; background: var(--p, #5B34C9); color: #FFFFFF; font-size: 14px; font-weight: 700; box-shadow: 0 8px 20px rgba(91,52,201,.28)">评测申请</a>
+</div>
+</header>
+
+<section style="padding: 28px 24px 0">
+<div class="pop" style="max-width: 1280px; margin: 0 auto; position: relative; overflow: hidden; border-radius: 40px; background: #2A1866; color: #FFFFFF; padding: 48px 56px 52px; display: flex; flex-direction: column; gap: 18px">
+<div class="blob" aria-hidden="true" style="position: absolute; right: -120px; top: -180px; width: 460px; height: 460px; border-radius: 50%; background: #5B34C9; opacity: .5"></div>
+<div style="position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<a class="btn spring" href="Insights.dc.html" style="padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.12); color: #FFFFFF; font-size: 14px; font-weight: 700">← 评测洞察</a>
+
+</div>
+<span class="num" style="position: relative; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #C9B8FF">INSIGHTS · 幕后故事</span>
+<h1 style="position: relative; margin: 0; font-size: clamp(30px, 3.8vw, 50px); line-height: 1.25; font-weight: 900; max-width: 1000px">运动健康垂直领域的 Benchmark — MoveBench，是怎么从 0 到 1 搭出来的？</h1>
+<div style="position: relative"><p style="margin: 0; font-size: 17px; line-height: 1.85; color: #DCD3FA; max-width: 820px">Keep × 首都体育学院，MoveBench 从 0 到 1 的幕后，一次讲完</p></div>
+<div style="position: relative; display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 13px; color: #E4DBFF">2026-10-30</span><span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 13px; color: #E4DBFF">Benchmark</span><span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 13px; color: #E4DBFF">运动健康</span></div>
+</div>
+</section>
+
+<section style="padding: 40px 24px 0">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<sc-if value="{{ hasToc }}" hint-placeholder-val="{{ true }}">
+<aside class="toc" aria-label="目录" style="position: sticky; top: 96px; align-self: flex-start; max-height: calc(100vh - 120px); overflow-y: auto; flex: 1 1 240px; min-width: 0; max-width: 320px; border-radius: 28px; background: #F7F4FF; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 800; color: #5B34C9; padding: 4px 12px 8px">目录</span>
+<sc-for list="{{ toc }}" as="tc" hint-placeholder-count="5"><a class="spring" href="{{ tc.href }}" aria-current="{{ tc.current }}" style="padding: 9px 12px; border-radius: 14px; font-size: 14px; line-height: 1.5; background: {{ tc.bg }}; color: {{ tc.fg }}; font-weight: {{ tc.w }}; box-shadow: {{ tc.shadow }}">{{ tc.label }}</a></sc-for>
+</aside>
+</sc-if>
+<article style="flex: 999 1 560px; min-width: 0; max-width: 860px; display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{ blocks }}" as="b" hint-placeholder-count="6">
+<sc-if value="{{ b.isSec }}" hint-placeholder-val="{{ false }}">
+<div id="{{ b.id }}" style="padding-top: 36px; display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 96px">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<sc-if value="{{ b.hasIx }}" hint-placeholder-val="{{ true }}"><span class="num" style="min-width: 44px; height: 44px; padding: 0 10px; border-radius: 16px; background: #2A1866; color: #FFFFFF; display: grid; place-items: center; font-size: 17px; font-weight: 800">{{ b.ix }}</span></sc-if>
+<sc-if value="{{ b.hasEn }}" hint-placeholder-val="{{ true }}"><span class="num" style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #5B34C9">{{ b.en }}</span></sc-if>
+</div>
+<h2 style="margin: 0; font-size: 28px; line-height: 1.4; font-weight: 900">{{ b.title }}</h2>
+</div>
+</sc-if>
+<sc-if value="{{ b.isH3 }}" hint-placeholder-val="{{ false }}">
+<h3 style="margin: 12px 0 0; font-size: 20px; line-height: 1.5; font-weight: 800; color: #2A1866">{{ b.t }}</h3>
+</sc-if>
+<sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}">
+<div style="font-size: {{ b.fs }}; color: {{ b.color }}; font-weight: {{ b.weight }}; background: {{ b.bg }}; padding: {{ b.pad }}; border-radius: {{ b.radius }}; line-height: {{ b.lh }}; white-space: pre-line; overflow-wrap: break-word">
+<sc-if value="{{ b.hasLabel }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; font-weight: 800; color: #5B34C9; margin-bottom: 6px">{{ b.label }}</div></sc-if>
+<sc-if value="{{ b.hasEq }}" hint-placeholder-val="{{ false }}"><div class="num" style="font-size: 22px; font-weight: 700; margin-bottom: 8px">{{ b.eq }}</div></sc-if>
+<sc-for list="{{ b.runs }}" as="r1" hint-placeholder-count="1"><sc-if value="{{ r1.plain }}" hint-placeholder-val="{{ true }}"><span style="font-weight: {{ r1.w }}; font-style: {{ r1.fs }}">{{ r1.t }}</span></sc-if><sc-if value="{{ r1.link }}" hint-placeholder-val="{{ false }}"><a href="{{ r1.href }}" style="font-weight: {{ r1.w }}; overflow-wrap: anywhere">{{ r1.t }}</a></sc-if></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ b.isList }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ b.items }}" as="li" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 16px; line-height: 1.9; color: #3A3352">
+<span class="num" style="margin-top: 3px; width: 28px; height: 28px; border-radius: 10px; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: {{ li.markBg }}; color: {{ li.markFg }}">{{ li.markShow }}</span>
+<div style="white-space: pre-line; overflow-wrap: break-word"><sc-for list="{{ li.runs }}" as="r2" hint-placeholder-count="1"><sc-if value="{{ r2.plain }}" hint-placeholder-val="{{ true }}"><span style="font-weight: {{ r2.w }}; font-style: {{ r2.fs }}">{{ r2.t }}</span></sc-if><sc-if value="{{ r2.link }}" hint-placeholder-val="{{ false }}"><a href="{{ r2.href }}" style="font-weight: {{ r2.w }}; overflow-wrap: anywhere">{{ r2.t }}</a></sc-if></sc-for></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ b.isTable }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="overflow-x: auto; border-radius: 24px; border: 1.5px solid #ECE6FB">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7">
+<thead><tr><sc-for list="{{ b.head }}" as="h" hint-placeholder-count="3"><th scope="col" style="text-align: left; padding: 14px 16px; background: #2A1866; color: #FFFFFF; font-weight: 700; white-space: nowrap">{{ h.t }}</th></sc-for></tr></thead>
+<tbody><sc-for list="{{ b.rows }}" as="row" hint-placeholder-count="3"><tr class="row" style="border-top: 1px solid #ECE6FB"><sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="3"><td style="padding: 12px 16px; vertical-align: top; white-space: pre-line; min-width: 120px; font-weight: {{ cell.w }}; color: {{ cell.color }}; background: {{ cell.bg }}">{{ cell.t }}</td></sc-for></tr></sc-for></tbody>
+</table>
+</div>
+<sc-if value="{{ b.hasCap }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #6E6690">{{ b.cap }}</span></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ b.isCards }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: {{ b.cols }}; gap: 14px">
+<sc-for list="{{ b.items }}" as="c" hint-placeholder-count="3">
+<div class="spring lift" style="border-radius: 26px; background: {{ c.bg }}; color: {{ c.fg }}; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{ c.hasTag }}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; padding: 5px 12px; border-radius: 999px; background: rgba(127,100,220,.16); font-size: 12px; font-weight: 700">{{ c.tag }}</span></sc-if>
+<sc-if value="{{ c.hasBig }}" hint-placeholder-val="{{ false }}"><span class="num" style="font-size: 34px; font-weight: 800; line-height: 1.1; color: {{ c.accent }}">{{ c.big }}<span style="font-size: 16px; margin-left: 2px">{{ c.unit }}</span></span></sc-if>
+<sc-if value="{{ c.hasT }}" hint-placeholder-val="{{ true }}"><strong style="font-size: 16px; line-height: 1.5">{{ c.t }}</strong></sc-if>
+<sc-if value="{{ c.hasRuns }}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; line-height: 1.8; opacity: .88; white-space: pre-line"><sc-for list="{{ c.runs }}" as="r3" hint-placeholder-count="1"><sc-if value="{{ r3.plain }}" hint-placeholder-val="{{ true }}"><span style="font-weight: {{ r3.w }}; font-style: {{ r3.fs }}">{{ r3.t }}</span></sc-if><sc-if value="{{ r3.link }}" hint-placeholder-val="{{ false }}"><a href="{{ r3.href }}" style="font-weight: {{ r3.w }}; overflow-wrap: anywhere">{{ r3.t }}</a></sc-if></sc-for></div></sc-if>
+<sc-if value="{{ c.hasKv }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ c.kv }}" as="kv" hint-placeholder-count="1"><div style="margin-top: 4px; border-radius: 16px; background: rgba(255,255,255,.7); padding: 10px 14px; font-size: 13px; line-height: 1.7"><strong style="color: #5B34C9">{{ kv.k }}</strong>　{{ kv.v }}</div></sc-for></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ b.isFinds }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ b.items }}" as="f" hint-placeholder-count="4">
+<div class="spring lift" style="border-radius: 24px; background: #F7F4FF; padding: 18px 22px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start">
+<span class="num" style="width: 44px; height: 44px; border-radius: 16px; background: #5B34C9; color: #FFFFFF; display: grid; place-items: center; font-size: 18px; font-weight: 800">{{ f.tag }}</span>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 17px">{{ f.t }}</strong><div style="font-size: 15px; line-height: 1.85; color: #4A4266"><sc-for list="{{ f.runs }}" as="r4" hint-placeholder-count="1"><sc-if value="{{ r4.plain }}" hint-placeholder-val="{{ true }}"><span style="font-weight: {{ r4.w }}; font-style: {{ r4.fs }}">{{ r4.t }}</span></sc-if><sc-if value="{{ r4.link }}" hint-placeholder-val="{{ false }}"><a href="{{ r4.href }}" style="font-weight: {{ r4.w }}; overflow-wrap: anywhere">{{ r4.t }}</a></sc-if></sc-for></div></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ b.isFlow }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<sc-for list="{{ b.items }}" as="fl" hint-placeholder-count="4">
+<span style="display: flex; align-items: center; gap: 10px"><span class="spring" style="padding: 11px 18px; border-radius: 999px; background: #F1ECFF; font-size: 14px; font-weight: 700; color: #3B1F8F">{{ fl.t }}</span><sc-if value="{{ fl.more }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="color: #B3A6DA; font-weight: 800">{{ fl.sep }}</span></sc-if></span>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ b.isFig }}" hint-placeholder-val="{{ false }}">
+<figure class="fig" style="margin: 6px 0; display: flex; flex-direction: column; gap: 10px">
+<img class="spring" src="{{ b.src }}" alt="{{ b.alt }}" style="width: 100%; height: auto; border-radius: 24px; border: 1.5px solid #ECE6FB; background: #FFFFFF">
+<sc-if value="{{ b.hasCap }}" hint-placeholder-val="{{ false }}"><figcaption style="font-size: 13px; line-height: 1.7; color: #6E6690">{{ b.cap }}</figcaption></sc-if>
+</figure>
+</sc-if>
+<sc-if value="{{ b.isRefs }}" hint-placeholder-val="{{ false }}">
+<div style="border-radius: 24px; background: #F7F4FF; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ b.items }}" as="rf" hint-placeholder-count="3"><div style="font-size: 13px; line-height: 1.8; color: #4A4266; overflow-wrap: anywhere"><sc-for list="{{ rf.runs }}" as="r5" hint-placeholder-count="1"><sc-if value="{{ r5.plain }}" hint-placeholder-val="{{ true }}"><span style="font-weight: {{ r5.w }}; font-style: {{ r5.fs }}">{{ r5.t }}</span></sc-if><sc-if value="{{ r5.link }}" hint-placeholder-val="{{ false }}"><a href="{{ r5.href }}" style="font-weight: {{ r5.w }}; overflow-wrap: anywhere">{{ r5.t }}</a></sc-if></sc-for></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ b.isDim }}" hint-placeholder-val="{{ false }}">
+<div class="spring lift" style="border-radius: 28px; border: 1.5px solid #ECE6FB; background: #FFFFFF; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><strong style="font-size: 17px">{{ b.name }}</strong><span class="num" style="padding: 6px 14px; border-radius: 999px; font-weight: 800; background: {{ b.ptsBg }}; color: {{ b.ptsFg }}">{{ b.pts }}</span></div>
+<div style="font-size: 14px; line-height: 1.8; color: #5F5878; background: #F7F4FF; border-radius: 16px; padding: 12px 16px"><sc-for list="{{ b.scope }}" as="r6" hint-placeholder-count="1"><sc-if value="{{ r6.plain }}" hint-placeholder-val="{{ true }}"><span style="font-weight: {{ r6.w }}; font-style: {{ r6.fs }}">{{ r6.t }}</span></sc-if><sc-if value="{{ r6.link }}" hint-placeholder-val="{{ false }}"><a href="{{ r6.href }}" style="font-weight: {{ r6.w }}; overflow-wrap: anywhere">{{ r6.t }}</a></sc-if></sc-for></div>
+<sc-for list="{{ b.points }}" as="pt" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: start; padding-top: 8px; border-top: 1px dashed #E2D9FA">
+<div style="font-size: 14px; line-height: 1.85; color: #3A3352; display: flex; flex-direction: column; gap: 6px">
+<div><sc-for list="{{ pt.runs }}" as="r7" hint-placeholder-count="1"><sc-if value="{{ r7.plain }}" hint-placeholder-val="{{ true }}"><span style="font-weight: {{ r7.w }}; font-style: {{ r7.fs }}">{{ r7.t }}</span></sc-if><sc-if value="{{ r7.link }}" hint-placeholder-val="{{ false }}"><a href="{{ r7.href }}" style="font-weight: {{ r7.w }}; overflow-wrap: anywhere">{{ r7.t }}</a></sc-if></sc-for></div>
+<sc-if value="{{ pt.hasCases }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px"><sc-for list="{{ pt.cases }}" as="cs" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px"><span style="color: #5B34C9; font-weight: 800">{{ cs.mark }}</span><div><sc-for list="{{ cs.runs }}" as="r8" hint-placeholder-count="1"><sc-if value="{{ r8.plain }}" hint-placeholder-val="{{ true }}"><span style="font-weight: {{ r8.w }}; font-style: {{ r8.fs }}">{{ r8.t }}</span></sc-if><sc-if value="{{ r8.link }}" hint-placeholder-val="{{ false }}"><a href="{{ r8.href }}" style="font-weight: {{ r8.w }}; overflow-wrap: anywhere">{{ r8.t }}</a></sc-if></sc-for></div></div></sc-for></div></sc-if>
+<sc-if value="{{ pt.hasTail }}" hint-placeholder-val="{{ false }}"><div><sc-for list="{{ pt.tail }}" as="r9" hint-placeholder-count="1"><sc-if value="{{ r9.plain }}" hint-placeholder-val="{{ true }}"><span style="font-weight: {{ r9.w }}; font-style: {{ r9.fs }}">{{ r9.t }}</span></sc-if><sc-if value="{{ r9.link }}" hint-placeholder-val="{{ false }}"><a href="{{ r9.href }}" style="font-weight: {{ r9.w }}; overflow-wrap: anywhere">{{ r9.t }}</a></sc-if></sc-for></div></sc-if>
+</div>
+<span class="num" style="padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; background: {{ pt.scoreBg }}; color: {{ pt.scoreFg }}">{{ pt.score }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</sc-for>
+</article>
+</div>
+</section>
+<section style="padding: 56px 24px 0">
+<div style="max-width: 1280px; margin: 0 auto; border-radius: 40px; background: #5B34C9; color: #FFFFFF; padding: 40px 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 24px; font-weight: 900">想让你的模型接受 MOVEBENCH 评测？</strong><span style="font-size: 15px; line-height: 1.8; color: #EDE7FF">提交模型参与评测，或获取一份专属的运动健康能力诊断报告。</span></div>
+<a class="btn spring" href="Apply.dc.html" style="padding: 15px 26px; border-radius: 999px; background: #FFFFFF; color: #2A1866; font-weight: 700">评测申请 →</a>
+</div>
+</section>
+<footer style="padding: 72px 24px 40px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #6E6690">
+<img src="/_blob/0ee452d1d59e4557262fa40cdd20c6f6" alt="MoveBench" style="height: 18px; width: auto">
+<span>© 2026 MoveBench · All rights reserved.</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4196}}'>
+const DATA = {"blocks": [{"type": "p", "runs": [{"t": "近年来，通用大模型榜单层出不穷，但它们大多考模型的查知识记忆和通用推理能力，很难回答一个具体的问题：一个模型能否胜任 AI 健身教练的工作？为此，Keep 联合首都体育学院，从零搭建了运动健康垂直领域的评测基准——MoveBench。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "sec", "ix": "", "hasIx": false, "title": "明确目标：从「考知识」转向「考实践」", "en": "", "hasEn": false, "id": "sec-1", "tocLabel": "明确目标：从「考知识」转向「考实践」", "isSec": true, "isH3": false, "isP": false, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "传统评测擅长考查知识：一道题对应一个标准答案，答对得分，答错不得分，规则清晰明了。然而，AI 健身教练面对的不是考试，而是实际工作。用户不会问它「最大摄氧量是什么」，而是会说：「请根据我最近的心率、配速和训练状态，告诉我下一次该怎么练。」", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "前者考的是背诵知识，后者考的是实践经验。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "因此，我们彻底调整了评测目标：不仅考查模型知道什么，更考查它能否在用户的各种限制条件下，给出安全、合理、切实可行的建议。这一决定是整套评测的地基，后续所有题目和评分规则都围绕它展开。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "概括而言，垂直领域出题的第一原则不是把题目出难，而是把真实场景融入题目。例如，AI 健身教练在实际服务中最忌讳忽略用户的伤病限制，MoveBench就必须能够稳定复刻这类问题场景；AI 健身教练的核心能力之一是解读运动数据，那MoveBench就必须让模型直面真实的运动指标，而不是复述心率区间的定义。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "sec", "ix": "", "hasIx": false, "title": "拆解任务：把「AI 健身教练」的工作分为三个核心任务", "en": "", "hasEn": false, "id": "sec-2", "tocLabel": "拆解任务：把「AI 健身教练」的工作分为三个核心任务", "isSec": true, "isH3": false, "isP": false, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "我们将 AI 健身教练的日常工作拆分为以下三类任务：", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "list", "items": [{"runs": [{"t": "个性化课程方案。", "w": 700, "fs": "normal", "link": false, "plain": true, "href": ""}, {"t": " 模型需要输出一份结构化的训练方案，并同时兼顾用户的身体状态、训练目标、可用时间、器械条件和伤病情况。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "mark": "1", "markShow": "1", "markBg": "#5B34C9", "markFg": "#FFFFFF"}, {"runs": [{"t": "运动数据解读。", "w": 700, "fs": "normal", "link": false, "plain": true, "href": ""}, {"t": " 模型需要综合分析乳酸阈值、心率、配速、步频、功率、消耗、训练容量、HRV、RPE等指标，从中筛选出最有价值的数据，深入解读其背后的含义，并给出可执行的调整建议。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "mark": "2", "markShow": "2", "markBg": "#5B34C9", "markFg": "#FFFFFF"}, {"runs": [{"t": "运动知识问答。", "w": 700, "fs": "normal", "link": false, "plain": true, "href": ""}, {"t": " 模型需要回答运动健康类问题。评测不仅看答案是否正确，还看模型能否意识到自身的能力边界、识别潜在风险，并结合用户的具体情况进行解释。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "mark": "3", "markShow": "3", "markBg": "#5B34C9", "markFg": "#FFFFFF"}], "ordered": true, "isSec": false, "isH3": false, "isP": false, "isList": true, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "这样拆分的好处在于，评测结果不再只是一个笼统的总分，而能清楚地反映模型的长处所在：是知识储备扎实，是数据解读能力强，还是擅长把复杂的用户数据整合成一份适合她的训练课程。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "sec", "ix": "", "hasIx": false, "title": "构建题目：让题目从真实生活中来", "en": "", "hasEn": false, "id": "sec-3", "tocLabel": "构建题目：让题目从真实生活中来", "isSec": true, "isH3": false, "isP": false, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "每道题背后都源自真实场景，其中用户的年龄、BMI、性别和训练习惯均按照真实数据的分布生成。这是 MoveBench 与通用Benchmark最大的不同。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "在生成环节，我们选用了 Gemini-3.0-Pro 作为主要的出题模型。三类任务的出题逻辑也各有侧重。在知识问答题目中，我们模拟真实用户向 AI 教练提问的方式；在训练方案的题目中，我们提高场景的复杂度，引导被测模型权衡目标、时间、器械和伤病之间的冲突；在数据分析的题目中，我们提供完整的数据指标，要求被测模型计算准确，并选择最有价值的数据，最终给出科学的解读。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "sec", "ix": "", "hasIx": false, "title": "严格质检：决定题目质量上限的关键环节", "en": "", "hasEn": false, "id": "sec-4", "tocLabel": "严格质检：决定题目质量上限的关键环节", "isSec": true, "isH3": false, "isP": false, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "每道生成的题目，都要先经过一轮大模型质检，检查内容包括：题目表述是否清晰，参考答案是否正确，题目、答案与评分标准三者是否一致，内容是否存在科学性或安全性问题。中高风险的题目会被直接过滤。通过初筛的题目再交由领域专家人工审核，审核结论分为三种：通过、修改后通过、拒绝。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "fig", "src": "/_blob/43ac039f036be54f85a9c3e637cfaabb", "alt": "图片", "cap": "", "hasCap": false, "isSec": false, "isH3": false, "isP": false, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": true, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "这套流程主要用于解决评测领域最常见的问题——伪规模。所谓伪规模，是指题目数量庞大，但标准答案含糊不清，评分细则看似完善却无法准确评估学生模型回答水平，甚至题面本身就违背常识。题目越多，错误就越成体系；表面上难倒了被测模型，实际上是题目本身出了问题。经过层层筛选，我们最终沉淀出 809 道题目、5012 条评分标准，总计约 218 万词，共有 23 位领域专家参与开发与验证。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "sec", "ix": "", "hasIx": false, "title": "科学评分：细则打分与安全红线并行", "en": "", "hasEn": false, "id": "sec-5", "tocLabel": "科学评分：细则打分与安全红线并行", "isSec": true, "isH3": false, "isP": false, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "客观题的评分规则简单直接：答案与标准答案完全一致才算正确。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "开放题则无法采用这种方式，所以，我们为每道开放题配备了一份结构化评分细则，将安全性、科学性、个性化和可执行性等维度拆解为具体、细致的评分标准，再依据这些细则评估模型的回答。其中，安全红线是优先级最高的规则，如果模型的回答中出现医疗越界、有害建议或严重的生理学幻觉，该题得分将被整体扣除 10 分，其他维度写得再好也无法弥补。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "sec", "ix": "", "hasIx": false, "title": "结语", "en": "", "hasEn": false, "id": "sec-6", "tocLabel": "结语", "isSec": true, "isH3": false, "isP": false, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "分数只是结果，真正重要的是我们用什么标准去打这个分。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "MoveBench 扮演的正是「校准者」的角色。回顾整个搭建过程，我们最大的收获不是最终的分数，而是把「什么一个是合格的 AI 健身教练」，从一个模糊的判断，变成了一套可量化、可执行、可复核的标准。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "p", "runs": [{"t": "未来，MoveBench 的题库将持续更新，后续会补充更多开放题和长上下文问题，并覆盖训练计划、饮食健康、专项运动，特殊人群等更多场景。目前，论文和80道开源题目均可以开放阅读和下载使用，地址附在文末，欢迎大家共建。", "w": 400, "fs": "normal", "link": false, "plain": true, "href": ""}], "label": "", "hasLabel": false, "eq": "", "hasEq": false, "fs": "16px", "color": "#3A3352", "weight": 400, "bg": "transparent", "pad": "0", "radius": "0", "lh": "1.95", "isSec": false, "isH3": false, "isP": true, "isList": false, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}, {"type": "list", "items": [{"runs": [{"t": "论文地址｜http://arxiv.org/abs/2610.26185", "w": 700, "fs": "normal", "link": false, "plain": true, "href": ""}], "mark": "", "markShow": "•", "markBg": "#F1ECFF", "markFg": "#5B34C9"}, {"runs": [{"t": "Github｜https://github.com/Keep-Tech/MoveBench", "w": 700, "fs": "normal", "link": false, "plain": true, "href": ""}], "mark": "", "markShow": "•", "markBg": "#F1ECFF", "markFg": "#5B34C9"}, {"runs": [{"t": "HuggingFace｜https://huggingface.co/datasets/KeepaceAI/MoveBench", "w": 700, "fs": "normal", "link": false, "plain": true, "href": ""}], "mark": "", "markShow": "•", "markBg": "#F1ECFF", "markFg": "#5B34C9"}, {"runs": [{"t": "合作联系｜benchmarkcontact\\@keep.com", "w": 700, "fs": "normal", "link": false, "plain": true, "href": ""}], "mark": "", "markShow": "•", "markBg": "#F1ECFF", "markFg": "#5B34C9"}], "ordered": false, "isSec": false, "isH3": false, "isP": false, "isList": true, "isTable": false, "isCards": false, "isFinds": false, "isFlow": false, "isFig": false, "isRefs": false, "isDim": false}], "toc": [{"label": "明确目标：从「考知识」转向「考实践」", "href": "#sec-1"}, {"label": "拆解任务：把「AI 健身教练」的工作分为三个核心任务", "href": "#sec-2"}, {"label": "构建题目：让题目从真实生活中来", "href": "#sec-3"}, {"label": "严格质检：决定题目质量上限的关键环节", "href": "#sec-4"}, {"label": "科学评分：细则打分与安全红线并行", "href": "#sec-5"}, {"label": "结语", "href": "#sec-6"}], "hasToc": true};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { active: DATA.toc.length ? DATA.toc[0].href.slice(1) : '' };
+  }
+  componentDidMount() {
+    if (!DATA.toc.length || typeof window === 'undefined') return;
+    this.onScroll = () => {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame(() => {
+        this.raf = 0;
+        let cur = DATA.toc[0].href.slice(1);
+        for (const t of DATA.toc) {
+          const el = document.getElementById(t.href.slice(1));
+          if (el && el.getBoundingClientRect().top <= 140) cur = t.href.slice(1);
+        }
+        if (cur !== this.state.active) this.setState({ active: cur });
+      });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onScroll();
+  }
+  componentWillUnmount() { if (this.onScroll) window.removeEventListener('scroll', this.onScroll); }
+  renderVals() {
+    const a = this.state.active;
+    return Object.assign({}, DATA, { toc: DATA.toc.map((t) => {
+      const on = t.href.slice(1) === a;
+      return Object.assign({}, t, { current: on ? 'location' : 'false', bg: on ? '#5B34C9' : 'transparent', fg: on ? '#FFFFFF' : '#4A4266', w: on ? 700 : 500, shadow: on ? '0 8px 18px rgba(91,52,201,.28)' : 'none' });
+    }) });
+  }
+}
+</script>
+</body>
+</html>

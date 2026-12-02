@@ -1,0 +1,2 @@
+{{- /* 新版深紫主题页面：整页来自 mbpages/<mbpage>.html（由 tools/mbpages/build.py 从 design/*.dc.html 编译） */ -}}
+{{- readFile (printf "mbpages/%s.html" .Params.mbpage) | safeHTML -}}
