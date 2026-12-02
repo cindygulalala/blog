@@ -1,0 +1,15 @@
+{{- /*
+  文章所属的分类或标签链接，用逗号分隔；没有任何词条时不输出（与 WordPress 一致）。
+
+  @param {page}   page      文章页面
+  @param {string} taxonomy  "categories" 或 "tags"
+  @param {string} class     WordPress 的词条类名，如 "taxonomy-category"
+*/ -}}
+{{- with .page.GetTerms .taxonomy -}}
+<div class="{{ $.class }} wp-block-post-terms">
+  {{- range $i, $term := . -}}
+    {{- if $i }}<span class="wp-block-post-terms__separator">, </span>{{ end -}}
+    <a href="{{ $term.RelPermalink }}" rel="tag">{{ $term.LinkTitle }}</a>
+  {{- end -}}
+</div>
+{{- end -}}

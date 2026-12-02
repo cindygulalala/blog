@@ -1,0 +1,52 @@
+{{- /* 页头：与旧 WordPress 站点的 header 模板部件逐字一致，仅导航项改为由 hugo.yaml 的菜单生成 */ -}}
+<header class="wp-block-template-part">
+<div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<div class="wp-block-group alignwide is-content-justification-space-between is-layout-flex wp-container-core-group-is-layout-8ac7c167 wp-block-group-is-layout-flex" style="padding-bottom:var(--wp--preset--spacing--40)">
+<figure class="wp-block-image size-full"><a href="{{ site.Home.RelPermalink }}"><img decoding="async" width="267" height="40" src="/uploads/2026/10/movebench_logo-2.png" alt="" class="wp-image-43"/></a></figure>
+
+
+
+<div class="wp-block-group is-content-justification-left is-layout-flex wp-container-core-group-is-layout-0e0c9a2b wp-block-group-is-layout-flex"><nav class="is-responsive items-justified-right wp-block-navigation is-content-justification-right is-layout-flex wp-container-core-navigation-is-layout-7c16839b wp-block-navigation-is-layout-flex" aria-label="Navigation" 
+		 data-wp-interactive="core/navigation" data-wp-context='{"overlayOpenedBy":{"click":false,"hover":false,"focus":false},"type":"overlay","roleAttribute":"","ariaLabel":"Menu"}'><button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open" 
+				data-wp-on--click="actions.openMenuOnClick"
+				data-wp-on--keydown="actions.handleMenuKeydown"
+			><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h16v1.5H4z"></path><path d="M4 15h16v1.5H4z"></path></svg></button>
+				<div class="wp-block-navigation__responsive-container"  id="modal-1" 
+				data-wp-class--has-modal-open="state.isMenuOpen"
+				data-wp-class--is-menu-open="state.isMenuOpen"
+				data-wp-watch="callbacks.initMenu"
+				data-wp-on--keydown="actions.handleMenuKeydown"
+				data-wp-on--focusout="actions.handleMenuFocusout"
+				tabindex="-1"
+			>
+					<div class="wp-block-navigation__responsive-close" tabindex="-1">
+						<div class="wp-block-navigation__responsive-dialog" 
+				data-wp-bind--aria-modal="state.ariaModal"
+				data-wp-bind--aria-label="state.ariaLabel"
+				data-wp-bind--role="state.roleAttribute"
+			>
+							<button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" 
+				data-wp-on--click="actions.closeMenuOnClick"
+			><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m13.06 12 6.47-6.47-1.06-1.06L12 10.94 5.53 4.47 4.47 5.53 10.94 12l-6.47 6.47 1.06 1.06L12 13.06l6.47 6.47 1.06-1.06L13.06 12Z"></path></svg></button>
+							<div class="wp-block-navigation__responsive-container-content" 
+				data-wp-watch="callbacks.focusFirstElement"
+			 id="modal-1-content">
+								<ul class="wp-block-navigation__container is-responsive items-justified-right wp-block-navigation"><li class="wp-block-navigation-item{{ if .IsHome }} current-menu-item{{ end }} wp-block-home-link"><a class="wp-block-home-link__content wp-block-navigation-item__content" href="{{ site.Home.RelPermalink }}" rel="home" {{ if .IsHome }} aria-current="page"{{ end }}>首页</a></li>
+{{- range site.Menus.main -}}
+{{- /* 与旧站一致：只有“页面”会被标记为当前项，指向文章的菜单项不会 */ -}}
+{{- $current := and (eq $.RelPermalink .URL) (ne $.Section "posts") -}}
+<li class="wp-block-navigation-item{{ if $current }} current-menu-item{{ end }} wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}><span class="wp-block-navigation-item__label">{{ .Name }}</span></a></li>
+{{- end -}}
+</ul>
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{{ site.Params.header.cta.url | relURL }}" style="border-style:none;border-width:0px" target="_blank" rel="noopener">{{ site.Params.header.cta.text }}</a></div>
+</div>
+
+								
+							</div>
+						</div>
+					</div>
+				</div></nav></div>
+</div>
+</div>
+</header>

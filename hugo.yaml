@@ -1,0 +1,74 @@
+# MoveBench 站点配置
+#
+# 主题是从旧 WordPress 站点（Twenty Twenty-Three 块主题）1:1 还原出来的，
+# 全部位于本仓库的 layouts/ 与 assets/css/ 下，不依赖任何外部 Hugo 主题。
+baseURL: "https://mb.keepace.ai/"
+title: "MoveBench"
+
+enableRobotsTXT: true
+hasCJKLanguage: true
+timeZone: "UTC" # 旧站的日期均按 UTC 显示
+
+# 只输出旧站存在的页面类型；首页额外输出 RSS
+disableKinds: ["taxonomy"]
+outputs:
+  home: ["html", "rss"]
+  section: ["html"]
+  term: ["html"]
+
+taxonomies:
+  category: categories
+  tag: tags
+
+menus:
+  main:
+    - name: "评测体系"
+      pageRef: /framework
+      weight: 1
+    - name: "评测榜单 " # 末尾空格与旧站一致
+      pageRef: /leaderboard
+      weight: 2
+    - name: "评测报告"
+      pageRef: /reports
+      weight: 3
+    - name: "评测洞察"
+      pageRef: /insights
+      weight: 4
+    - name: "专家资源"
+      pageRef: /posts/expert-recruitment
+      weight: 5
+
+params:
+  description: "专注于运动健康领域 AI 能力评估的科学评测体系，涵盖训练方案生成、健康知识问答、数据解读三大核心场景。"
+  # <html lang>：旧站是 en-US。它会影响浏览器为中文选择的回退字体，改动会破坏像素级一致
+  htmlLang: "zh-CN"
+  author: "Master of MOVEBENCH"
+  # 评测申请页的收件邮箱（待定：目前沿用首页“申请流程”里已公布的地址）
+  contactEmail: "benchmarkcontact@keep.com"
+  favicon:
+    small: "/uploads/2026/10/单色头像-方-150x150.png"
+    large: "/uploads/2026/10/单色头像-方-300x300.png"
+  header:
+    cta:
+      text: "评测申请"
+      url: "/apply/"
+  footer:
+    copyright: "© 2026 MoveBench ·  All rights reserved."
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true # 允许 Markdown 中内嵌 HTML
+    parser:
+      # 独占一段的图片不包在 <p> 里，由 layouts/_markup/render-image.html 输出为图片区块
+      wrapStandAloneImageWithinParagraph: false
+    extensions:
+      cjk:
+        enable: true
+        eastAsianLineBreaks: true # 中文段落在源文件里换行时，不在行间多出空格
+        escapedSpace: true # “\ ”（反斜杠加空格）不输出任何字符，用于 **加粗：**\ 这类紧贴标点的强调
+
+# 部署时使用 `hugo --minify`：只压缩 CSS/JS 等，不压缩 HTML，
+# 以免空白折叠改变行内元素间距，破坏与旧站的像素级一致
+minify:
+  disableHTML: true

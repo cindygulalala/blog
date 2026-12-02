@@ -1,0 +1,10 @@
+{{- /*
+  归档列表里的文章摘要。
+  从旧站导入的文章在 front matter 里带有 WordPress 当时生成的摘要（summary），原样输出；
+  新文章没有写 summary 时，取正文纯文本的前 120 个字符。
+*/ -}}
+{{- with .Params.summary -}}
+  {{- . -}}
+{{- else -}}
+  {{- .Plain | truncate 120 "…" -}}
+{{- end -}}

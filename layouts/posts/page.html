@@ -1,0 +1,21 @@
+{{- /* 文章页：分类 + 日期 + 标题 + 正文 + 上一篇/下一篇，宽度统一为 --mb-page */ -}}
+{{ define "main" }}
+<main id="wp--skip-link--target" class="mb-main">
+<header class="mb-head">
+<div class="mb-meta">
+{{- range .GetTerms "categories" }}{{ if ne .Name "uncategorized" }}<a class="mb-tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end -}}
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+</div>
+{{ with .Title }}<h1 class="mb-title">{{ . }}</h1>{{ end }}
+{{ with .Params.lead }}<p class="mb-lead">{{ . }}</p>{{ end }}
+</header>
+<div class="mb-content entry-content">{{ .Content }}</div>
+{{- $prev := .PrevInSection -}}{{- $next := .NextInSection -}}
+{{ if or $prev $next }}
+<nav class="mb-pager" aria-label="文章导航">
+{{ with $next }}{{ if .Title }}<a href="{{ .RelPermalink }}"><span>上一篇</span><strong>{{ .Title }}</strong></a>{{ end }}{{ end }}
+{{ with $prev }}{{ if .Title }}<a class="is-next" href="{{ .RelPermalink }}"><span>下一篇</span><strong>{{ .Title }}</strong></a>{{ end }}{{ end }}
+</nav>
+{{ end }}
+</main>
+{{ end }}

@@ -1,0 +1,19 @@
+{{- /*
+  Markdown 图片。独占一段的图片输出为图片区块，引号里的标题作为图注：
+
+    ![说明文字](/uploads/2026/12/chart.png "图 1｜标题")
+
+  路径可以是完整网址、static/ 下的路径，或与文章同目录的图片文件名。
+*/ -}}
+{{- $src := .Destination -}}
+{{- $u := urls.Parse $src -}}
+{{- if not (or $u.IsAbs (hasPrefix $src "/")) -}}
+  {{- with .PageInner.Resources.Get $u.Path }}{{ $src = .RelPermalink }}{{ end -}}
+{{- end -}}
+{{- if .IsBlock -}}
+<figure class="wp-block-image"><img decoding="async" src="{{ $src | safeURL }}" alt="{{ .PlainText }}"/>
+{{- with .Title }}<figcaption class="wp-element-caption">{{ . }}</figcaption>{{ end -}}
+</figure>
+{{- else -}}
+<img decoding="async" src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

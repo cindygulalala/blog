@@ -1,0 +1,17 @@
+{{- /* 归档页（/posts/、分类、标签）：标题 + 卡片网格，宽度统一为 --mb-page */ -}}
+{{ define "main" }}
+{{- $eyebrow := "" -}}
+{{- if eq .Kind "term" }}{{ $eyebrow = cond (eq .Data.Singular "tag") "Tag" "Category" }}{{ end -}}
+<main id="wp--skip-link--target" class="mb-main">
+<header class="mb-head is-center">
+{{ with $eyebrow }}<p class="mb-eyebrow">{{ . }}</p>{{ end }}
+<h1 class="mb-title">{{ .Title }}</h1>
+</header>
+{{- $pages := where .Pages "Title" "!=" "" -}}
+{{ with $pages.ByDate.Reverse }}
+<ul class="mb-cards">
+{{- range . }}{{ partial "card.html" . }}{{ end -}}
+</ul>
+{{ else }}<p class="mb-empty">暂无文章。</p>{{ end }}
+</main>
+{{ end }}

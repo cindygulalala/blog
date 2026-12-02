@@ -1,0 +1,15 @@
+{{- /* <body> 的 class：按页面类型给出 */ -}}
+{{- $common := "wp-custom-logo wp-embed-responsive wp-theme-twentytwentythree" -}}
+{{- $kind := "wp-singular page-template-default page" -}}
+{{- if .IsHome -}}
+  {{- $kind = "home blog" -}}
+{{- else if eq .Kind "404" -}}
+  {{- $kind = "error404" -}}
+{{- else if eq .Kind "term" -}}
+  {{- $kind = printf "archive %s %s-%s" (cond (eq .Data.Singular "tag") "tag" "category") (cond (eq .Data.Singular "tag") "tag" "category") (path.Base .Path) -}}
+{{- else if eq .Kind "section" -}}
+  {{- $kind = "archive" -}}
+{{- else if eq .Section "posts" -}}
+  {{- $kind = "wp-singular post-template-default single single-post single-format-standard" -}}
+{{- end -}}
+{{- $kind }} {{ $common -}}

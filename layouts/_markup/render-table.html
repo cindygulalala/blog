@@ -1,0 +1,21 @@
+{{- /* Markdown 表格：输出为表格区块（等宽列），分隔行里的 :---: 等写法决定整列的对齐方式 */ -}}
+<figure class="wp-block-table"><table class="has-fixed-layout">
+<thead>
+{{- range .THead }}
+<tr>
+  {{- range . }}
+  <th{{ with .Alignment }} class="has-text-align-{{ . }}" data-align="{{ . }}"{{ end }}>{{ .Text }}</th>
+  {{- end }}
+</tr>
+{{- end }}
+</thead>
+<tbody>
+{{- range .TBody }}
+<tr>
+  {{- range . }}
+  <td{{ with .Alignment }} class="has-text-align-{{ . }}" data-align="{{ . }}"{{ end }}>{{ .Text }}</td>
+  {{- end }}
+</tr>
+{{- end }}
+</tbody>
+</table></figure>

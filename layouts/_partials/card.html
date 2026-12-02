@@ -1,0 +1,8 @@
+{{- /* 文章卡片：列表页与“评测报告”“评测洞察”页共用 */ -}}
+{{- $cat := index (.GetTerms "categories") 0 -}}
+<li><a class="mb-card" href="{{ .RelPermalink }}">
+<div class="mb-card__top">{{ with $cat }}<span class="mb-tag">{{ .LinkTitle }}</span>{{ else }}<span></span>{{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></div>
+<h2 class="mb-card__title">{{ .Title }}</h2>
+<p class="mb-card__excerpt">{{ partial "excerpt.html" . }}</p>
+<span class="mb-card__more">阅读全文 →</span>
+</a></li>

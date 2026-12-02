@@ -1,0 +1,38 @@
+{{- /* <title>：与旧站一致。首页为“站名 – 描述”，其余为“标题 – 站名” */ -}}
+{{- $title := site.Title -}}
+{{- if .IsHome -}}
+  {{- $title = printf "%s – %s" site.Title site.Params.description -}}
+{{- else if eq .Kind "404" -}}
+  {{- $title = printf "Page not found – %s" site.Title -}}
+{{- else if .Title -}}
+  {{- $title = printf "%s – %s" .Title site.Title -}}
+{{- end -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
+{{ with site.Home.OutputFormats.Get "rss" -}}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} &raquo; Feed" href="{{ .RelPermalink }}" />
+{{ end -}}
+
+{{- /*
+  样式表：assets/css/ 下的文件是从旧站逐块提取的 WordPress 样式，
+  按文件名顺序拼接（顺序即旧站 <head> 中的层叠顺序，不要随意调整）。
+*/ -}}
+{{- $css := sort (resources.Match "css/*.css") "Name" | resources.Concat "css/site.css" | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" media="all" />
+{{- /* 页面专属样式：WordPress 按页面内出现顺序编号的规则（.wp-elements-N 等），不能全站共用 */ -}}
+{{ with .Params.css }}
+<style id="core-block-supports-inline-css">
+{{ . | safeCSS }}
+</style>
+{{ end -}}
+
+{{- /* 导航的移动端菜单沿用 WordPress 自带的 Interactivity 脚本 */ -}}
+<script type="importmap">
+{"imports":{"@wordpress/interactivity":"{{ "js/wp-interactivity.min.js" | relURL }}"}}
+</script>
+<link rel="modulepreload" href="{{ "js/wp-interactivity.min.js" | relURL }}" fetchpriority="low">
+{{ with site.Params.favicon -}}
+<link rel="icon" href="{{ .small | relURL }}" sizes="32x32" />
+<link rel="icon" href="{{ .large | relURL }}" sizes="192x192" />
+<link rel="apple-touch-icon" href="{{ .large | relURL }}" />
+{{- end }}

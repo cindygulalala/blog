@@ -1,0 +1,23 @@
+{{- /*
+  普通页面（评测体系、评测榜单、专家团、评测申请等）：标题 + 正文，宽度统一为 --mb-page。
+  front matter 可选：
+    eyebrow: "眉标文字"
+    lead: "标题下的导语"
+    hideTitle: true   正文自带大标题（专题页的首屏）时隐藏模板标题；仍输出一个仅读屏可见的 h1
+*/ -}}
+{{ define "main" }}
+<main id="wp--skip-link--target" class="mb-main">
+{{- if .Params.hideTitle }}
+<h1 class="screen-reader-text">{{ .Title }}</h1>
+{{- else }}
+<header class="mb-head">
+{{ with .Params.eyebrow }}<p class="mb-eyebrow">{{ . }}</p>{{ end }}
+<h1 class="mb-title">{{ .Title }}</h1>
+{{ with .Params.lead }}<p class="mb-lead">{{ . }}</p>{{ end }}
+</header>
+{{- end }}
+{{ with strings.TrimSpace .Content }}
+<div class="mb-content entry-content">{{ . | safeHTML }}</div>
+{{ end }}
+</main>
+{{ end }}

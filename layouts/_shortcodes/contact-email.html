@@ -1,0 +1,13 @@
+{{- /*
+  输出评测申请的收件邮箱（hugo.yaml 的 params.contactEmail），改邮箱只需改配置一处。
+
+  @param {string} 0  可选，"mailto" 时输出带预填标题的 mailto: 链接地址，否则输出邮箱本身
+
+  @example <a href="{{< contact-email mailto >}}">{{< contact-email >}}</a>
+*/ -}}
+{{- $email := site.Params.contactEmail -}}
+{{- if eq (.Get 0) "mailto" -}}
+  mailto:{{ $email }}?{{ replace (querify "subject" "<评测项目名称> 评测申请") "+" "%20" }}
+{{- else -}}
+  {{- $email -}}
+{{- end -}}

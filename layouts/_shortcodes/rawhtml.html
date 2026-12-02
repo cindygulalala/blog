@@ -1,0 +1,11 @@
+{{- /*
+  原样输出一段 HTML，不经过 Markdown 渲染。用于带自定义版式（<style>、<script>、复杂结构）的页面与文章：
+
+    {{< rawhtml >}}
+    <style>…</style>
+    <div class="…">…</div>
+    {{< /rawhtml >}}
+
+  其中的脚本会在页面上执行，只放可信内容。
+*/ -}}
+{{- .Inner | safeHTML -}}

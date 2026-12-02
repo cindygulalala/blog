@@ -1,0 +1,16 @@
+{{- /*
+  某个分类下的文章卡片列表（“评测报告”“评测洞察”两页用），按日期倒序。
+
+  @param {string} category  分类的别名（content/categories/ 下的目录名）
+
+  @example {{< post-list category="evaluation-report" >}}
+*/ -}}
+{{- $category := .Get "category" -}}
+{{- $posts := where (where site.RegularPages "Section" "posts") "Params.categories" "intersect" (slice $category) -}}
+{{- with $posts.ByDate.Reverse -}}
+<ul class="mb-cards">
+{{- range . }}{{ partial "card.html" . }}{{ end -}}
+</ul>
+{{- else -}}
+<p class="mb-empty">暂无文章。</p>
+{{- end -}}

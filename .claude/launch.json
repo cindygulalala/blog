@@ -1,0 +1,20 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hugo-dev",
+      "runtimeExecutable": "hugo",
+      "runtimeArgs": ["server", "--port", "1313"],
+      "port": 1313
+    },
+    {
+      "name": "production-build",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-c",
+        "import functools, http.server\n\nclass Handler(http.server.SimpleHTTPRequestHandler):\n    # Like GitHub Pages: unknown paths get the site's own 404.html\n    def send_error(self, code, message=None, explain=None):\n        if code != 404:\n            return super().send_error(code, message, explain)\n        try:\n            body = open('public/404.html', 'rb').read()\n        except OSError:\n            return super().send_error(code, message, explain)\n        self.send_response(404)\n        self.send_header('Content-Type', 'text/html; charset=utf-8')\n        self.send_header('Content-Length', str(len(body)))\n        self.end_headers()\n        if self.command != 'HEAD':\n            self.wfile.write(body)\n\nhttp.server.ThreadingHTTPServer(('127.0.0.1', 8765), functools.partial(Handler, directory='public')).serve_forever()\n"
+      ],
+      "port": 8765
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{{- /*
+  图片区块，用于 Markdown 图片语法表达不了的情况（图片带链接）：
+
+    {{< figure src="/uploads/2026/12/chart.png" alt="说明文字" link="https://example.com/" caption="图 1｜标题" >}}
+
+  src 可以是完整网址、static/ 下的路径，或与文章同目录的图片文件名。
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $u := urls.Parse $src -}}
+{{- if not (or $u.IsAbs (hasPrefix $src "/")) -}}
+  {{- with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end -}}
+{{- end -}}
+<figure class="wp-block-image">
+{{- with .Get "link" }}<a href="{{ . }}">{{ end -}}
+<img decoding="async" src="{{ $src }}" alt="{{ .Get "alt" }}"/>
+{{- if .Get "link" }}</a>{{ end -}}
+{{- with .Get "caption" }}<figcaption class="wp-element-caption">{{ . | $.Page.RenderString }}</figcaption>{{ end -}}
+</figure>

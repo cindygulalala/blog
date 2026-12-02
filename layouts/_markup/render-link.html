@@ -1,0 +1,10 @@
+{{- /*
+  Markdown 链接。链接里只有一张图片时（[![说明](图片)](网址)），图片按行内图片输出，不套图片区块；
+  需要“带链接的图片区块”时使用 figure 短代码。
+*/ -}}
+{{- $text := .Text -}}
+{{- if hasPrefix $text `<figure class="wp-block-image">` -}}
+  {{- $text = $text | strings.TrimPrefix `<figure class="wp-block-image">` | replaceRE `/>(<figcaption.*</figcaption>)?</figure>$` ">" | safeHTML -}}
+{{- end -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ $text }}</a>
+{{- /* 去掉末尾换行，避免行内多出空格 */ -}}

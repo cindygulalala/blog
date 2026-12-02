@@ -1,0 +1,4 @@
+/* Markdown 正文里不带类名的元素。分隔线（---）与分隔线区块的默认样式相同。 */
+.wp-block-post-content hr:not([class]){border:none;border-top:2px solid var(--wp--preset--color--tertiary);width:100px}
+/* 代码块（``` 围栏） */
+.wp-block-post-content>.highlight>pre{box-sizing:border-box;overflow-x:auto;padding:1em 1.25em;border-radius:.25rem;font-family:var(--wp--preset--font-family--ibm-plex-mono);line-height:1.6}

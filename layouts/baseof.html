@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ site.Params.htmlLang }}">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name='robots' content='max-image-preview:large' />
+{{ partial "head.html" . }}
+</head>
+
+<body class="{{ partial "body-class.html" . }}">
+
+<a class="skip-link screen-reader-text" id="wp-skip-link" href="#wp--skip-link--target">Skip to content</a><div class="wp-site-blocks">{{ partial "header.html" . }}
+
+
+{{ block "main" . }}{{ end }}
+
+
+{{ partial "footer.html" . }}</div>
+<script type="module" src="{{ "js/wp-navigation-view.min.js" | relURL }}" fetchpriority="low"></script>
+{{- /*
+  WordPress 的表情符号兼容脚本：浏览器/系统显示不了最新 emoji 时，把正文里的 emoji 换成 Twemoji 图片
+  （图片来自 s.w.org，与旧站相同）。去掉这两段脚本，emoji 就一律用系统自带字形显示。
+*/}}
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"{{ "js/wp-emoji-release.min.js" | relURL }}"}}
+</script>
+<script type="module" src="{{ "js/wp-emoji-loader.min.js" | relURL }}"></script>
+</body>
+</html>
