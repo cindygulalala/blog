@@ -19,20 +19,16 @@ ASSETS = json.loads((ROOT / 'tools/mbpages/assets.json').read_text())
 
 # 设计稿文件 -> (输出文件名, 线上路径, 描述)
 PAGES = {
-    'Home.dc.html': ('home.html', '/', '专注于运动健康领域 AI 能力评估的科学评测体系，涵盖训练方案生成、健康知识问答、数据解读三大核心场景。'),
+    'Home.dc.html': ('home.html', '/', '专注于运动健康领域 AI 能力评估的科学评测体系，涵盖个性化课程训练方案、运动专业知识问答、运动数据解读三大核心场景。'),
     'Main.dc.html': ('framework.html', '/framework/', 'MOVEBENCH 源自 Keep 十余年的运动健康内容实践，为运动健康 AI 提供科学的评测基准与数据。'),
     'Leaderboard.dc.html': ('leaderboard.html', '/leaderboard/', 'MOVEBENCH 评测榜单：基座大模型运动能力综合得分，按任务主题、ESP 能力、题型与版本对比排名。'),
     'Reports.dc.html': ('reports.html', '/reports/', 'MOVEBENCH 评测报告：逐个模型、逐代版本拆解运动健康能力的变化。'),
     'Insights.dc.html': ('insights.html', '/insights/', 'MOVEBENCH 评测洞察：评测方法论、数据集构建与专家评审的一线实践。'),
     'Apply.dc.html': ('apply.html', '/apply/', '提交模型参与 MOVEBENCH 评测，或获取一份专属评分报告。'),
-    'Post-Qwen.dc.html': ('post-report-qwen-4-max.html', '/posts/report-qwen-4-max/', 'MOVEBENCH Report #2：Qwen-4-Max 专业深度得到恢复，客观知识准确率下滑。'),
-    'Post-Qwen-EN.dc.html': ('post-report-qwen-4-max-en.html', '/posts/report-qwen-4-max-en/', 'Qwen-4-Max — Professional Depth Restored, Knowledge Accuracy Slips. A three-generation analysis across the Qwen-Max series.'),
-    'Post-Doubao.dc.html': ('post-report-doubao-seed-2-1.html', '/posts/report-doubao-seed-2-1/', 'Doubao Seed 2.1-Pro 相比 2.0-Pro 在运动健康上得到了什么，又放弃了什么。'),
-    'Post-Doubao-EN.dc.html': ('post-report-doubao-seed-2-1-pro-en.html', '/posts/report-doubao-seed-2-1-pro-en/', 'In Sport and Health, what Doubao Seed 2.1-Pro gained, and what it gave up, compared with 2.0-Pro.'),
+    'Post-Qwen.dc.html': ('post-report-qwen-4-max.html', '/posts/report-qwen-4-max/', 'MOVEBENCH Report #2：Qwen4-Max 专业深度回归，客观知识准确率却首次下滑。'),
+    'Post-Doubao.dc.html': ('post-report-doubao-seed-2-1.html', '/posts/report-doubao-seed-2-1/', 'MOVEBENCH Report #1：Doubao-Seed-2.1-pro 相比 Doubao-Seed-2.0-pro，在运动健康上得到了什么，又放弃了什么。'),
     'Post-Experts.dc.html': ('post-experts-in-evaluation.html', '/posts/experts-in-evaluation/', '在模型评测全流程中引入领域专家：题目校验、答案校验、Rubric 校验与 LLM Judge 校验的方法与指标。'),
     'Post-Built.dc.html': ('post-how-movebench-was-built.html', '/posts/how-movebench-was-built/', 'MoveBench 是怎么从 0 到 1 搭出来的：从「考知识」转向「考实践」。'),
-    'Main-EN.dc.html': ('evaluation-framework.html', '/evaluation-framework/', 'MOVEBENCH Evaluation Framework: real-world data, domain expertise and multiple AI judges evaluate experience, safety and professional quality in sports and health AI.'),
-    'Experts.dc.html': ('experts.html', '/experts/', 'MOVEBENCH 参与专家：参与评测数据集建设的运动训练、康复、营养与运动科学专家。'),
     'NotFound.dc.html': ('404.html', '/404.html', '页面不存在'),
     'Expert-Program.dc.html': ('post-expert-recruitment.html', '/posts/expert-recruitment/', '运动健康 AI 评测数据集共建计划：邀请专家参与评测题目的创建与审核。'),
 }

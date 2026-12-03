@@ -33,24 +33,13 @@ a{color:#5B34C9}a:hover{color:#3B1F8F}
 @keyframes pop{from{transform:scale(.94) translateY(14px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
 @keyframes floaty{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-18px,14px) scale(1.06)}}
 @media (prefers-reduced-motion: reduce){.pop,.blob{animation:none}.spring{transition:none}}
-.field{width:100%;padding:14px 18px;border-radius:18px;border:1.5px solid #E2D9FA;background:#FFFFFF;font:inherit;font-size:15px;color:#1E1340;transition:border-color .25s ease,box-shadow .25s ease}
-.field:focus{outline:none;border-color:#5B34C9;box-shadow:0 0 0 4px rgba(91,52,201,.15)}
-textarea.field{resize:vertical;min-height:120px;line-height:1.7}
-.opt{cursor:pointer;border:none;font:inherit}
-.opt:hover{transform:translateY(-2px) scale(1.04)}
-.opt:active{transform:scale(.95)}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width: 860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 520px){.grid3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div id="mb-app"><div class="mb" style="background: #FFFFFF"><header style="position: sticky; top: 0; z-index: 30; padding: 14px 24px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); border-bottom: 1px solid #EEE8FB"><div style="max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap"><a href="/" style="display: flex; align-items: center; text-decoration: none"><img src="/mb/assets/movebench-wordmark.png" alt="MoveBench" style="height: 22px; width: auto"></a><nav aria-label="主导航" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px; border-radius: 999px; background: #F7F4FF"><a class="navlink spring" href="/" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">首页</a><a class="navlink spring" href="/framework/" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测体系</a><a class="navlink spring" href="/leaderboard/" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测榜单</a><a class="navlink spring" href="/reports/" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测报告</a><a class="navlink spring" href="/insights/" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测洞察</a><a class="navlink spring" href="/posts/expert-recruitment/" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">专家资源</a></nav><a class="btn spring" href="/apply/" style="padding: 12px 22px; border-radius: 999px; background: var(--p, #5B34C9); color: #FFFFFF; font-size: 14px; font-weight: 700; box-shadow: 0 8px 20px rgba(91,52,201,.28)">评测申请</a></div></header><section style="padding: 28px 24px 0"><div class="pop" style="max-width: 1280px; margin: 0 auto; position: relative; overflow: hidden; border-radius: 40px; background: #2A1866; color: #FFFFFF; padding: 48px 56px 52px; display: flex; flex-direction: column; gap: 16px"><div class="blob" aria-hidden="true" style="position: absolute; right: -120px; top: -180px; width: 460px; height: 460px; border-radius: 50%; background: #5B34C9; opacity: .5"></div><span class="num" style="position: relative; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #C9B8FF">APPLY · 评测申请</span><h1 style="position: relative; margin: 0; font-size: clamp(30px, 3.8vw, 50px); line-height: 1.25; font-weight: 900">评测申请</h1><p style="position: relative; margin: 0; font-size: 17px; line-height: 1.85; color: #DCD3FA">无论是想提交模型参与评测，还是希望获取一份专属评分报告，都欢迎通过邮件与我们联系。</p></div></section><section style="padding: 40px 24px 0"><div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start"><form novalidate="" style="flex: 999 1 560px; min-width: 0; border-radius: 36px; background: #F7F4FF; padding: 36px; display: flex; flex-direction: column; gap: 22px"><div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-size: 26px; font-weight: 900">填写申请信息</h2><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #5F5878">带 * 的为必填项。点击「发送申请邮件」后，会用你的邮箱应用打开一封已写好的邮件，确认后发送即可。</p></div><label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">评测项目名称 *
-<input class="field" type="text" name="project" placeholder="例如：XX 大模型运动健康能力评测" value=""></label><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px"><label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">姓名 *
-<input class="field" type="text" name="name" autocomplete="name" value=""></label><label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">单位机构 *
-<input class="field" type="text" name="org" autocomplete="organization" value=""></label><label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">联系邮箱 *
-<input class="field" type="email" name="email" autocomplete="email" value=""></label><label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">联系电话
-<input class="field" type="tel" name="phone" autocomplete="tel" value=""></label></div><label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">模型名称 *
-<input class="field" type="text" name="model" placeholder="例如：XX-Pro 2.0" value=""></label><label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">模型简介
-<textarea class="field" name="intro" placeholder="模型定位、版本、主要能力等"></textarea></label><fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><legend style="font-size: 14px; font-weight: 700; padding: 0; margin-bottom: 10px">希望参与的评测场景（可多选）</legend><div style="display: flex; flex-wrap: wrap; gap: 10px"><button class="opt spring" type="button" aria-pressed="false" style="padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; background: #FFFFFF; color: #3B2E68; border: 1.5px solid #E2D9FA">运动数据解读</button><button class="opt spring" type="button" aria-pressed="false" style="padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; background: #FFFFFF; color: #3B2E68; border: 1.5px solid #E2D9FA">个性化课程训练方案</button><button class="opt spring" type="button" aria-pressed="false" style="padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; background: #FFFFFF; color: #3B2E68; border: 1.5px solid #E2D9FA">运动专业知识问答</button><button class="opt spring" type="button" aria-pressed="false" style="padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; background: #FFFFFF; color: #3B2E68; border: 1.5px solid #E2D9FA">其他场景</button></div></fieldset><label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">补充说明
-<textarea class="field" name="note" placeholder="其他希望我们了解的信息"></textarea></label><button class="btn spring" type="submit" style="align-self: flex-start; padding: 18px 32px; border: none; border-radius: 999px; background: #5B34C9; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; box-shadow: 0 12px 28px rgba(91,52,201,.3); cursor: pointer">发送申请邮件 →</button></form><aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px"><div style="border-radius: 32px; background: #2A1866; color: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; color: #C9B8FF; font-weight: 700">发送至</span><a href="mailto:benchmarkcontact@keep.com" style="font-size: 18px; font-weight: 800; color: #FFFFFF; overflow-wrap: anywhere">benchmarkcontact@keep.com</a><span style="font-size: 13px; color: #C9B8FF; font-weight: 700; margin-top: 6px">邮件标题</span><strong style="font-size: 16px">&lt;评测项目名称&gt; 评测申请</strong></div><div style="border-radius: 32px; background: #F7F4FF; padding: 28px; display: flex; flex-direction: column; gap: 12px"><strong style="font-size: 16px">评估流程</strong><p style="margin: 0; font-size: 14px; line-height: 1.85; color: #5F5878">我们会在收到申请后进行评估，并根据情况进行回复。</p></div></aside></div></section><footer style="padding: 72px 24px 40px"><div style="max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #6E6690"><img src="/mb/assets/movebench-wordmark.png" alt="MoveBench" style="height: 18px; width: auto"><span>© 2026 MoveBench · All rights reserved.</span></div></footer></div></div>
+<div id="mb-app"><div class="mb" style="background: #FFFFFF"><header style="position: sticky; top: 0; z-index: 30; padding: 14px 24px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); border-bottom: 1px solid #EEE8FB"><div style="max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap"><a href="/" style="display: flex; align-items: center; text-decoration: none"><img src="/mb/assets/movebench-wordmark.png" alt="MoveBench" style="height: 22px; width: auto"></a><nav aria-label="主导航" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px; border-radius: 999px; background: #F7F4FF"><a class="navlink spring" href="/" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">首页</a><a class="navlink spring" href="/framework/" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测体系</a><a class="navlink spring" href="/leaderboard/" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测榜单</a><a class="navlink spring" href="/reports/" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测报告</a><a class="navlink spring" href="/insights/" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">评测洞察</a><a class="navlink spring" href="/posts/expert-recruitment/" style="padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">专家资源</a></nav><a class="btn spring" href="/apply/" style="padding: 12px 22px; border-radius: 999px; background: var(--p, #5B34C9); color: #FFFFFF; font-size: 14px; font-weight: 700; box-shadow: 0 8px 20px rgba(91,52,201,.28)">评测申请</a></div></header><section style="padding: 28px 24px 0"><div class="pop" style="max-width: 1280px; margin: 0 auto; position: relative; overflow: hidden; border-radius: 40px; background: #2A1866; color: #FFFFFF; padding: 48px 56px 52px; display: flex; flex-direction: column; gap: 16px"><div class="blob" aria-hidden="true" style="position: absolute; right: -120px; top: -180px; width: 460px; height: 460px; border-radius: 50%; background: #5B34C9; opacity: .5"></div><span class="num" style="position: relative; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #C9B8FF">APPLY · 评测申请</span><h1 style="position: relative; margin: 0; font-size: clamp(30px, 3.8vw, 50px); line-height: 1.25; font-weight: 900">评测申请</h1><p style="position: relative; margin: 0; font-size: 17px; line-height: 1.85; color: #DCD3FA">无论是想提交模型参与评测，还是希望获取一份专属评分报告，都欢迎通过邮件与我们联系。</p></div></section><section style="padding: 40px 24px 0"><div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start"><div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px"><div class="spring lift" style="border-radius: 32px; background: #F7F4FF; padding: 30px 32px; display: flex; gap: 22px; align-items: flex-start"><span class="num" style="flex: none; width: 52px; height: 52px; border-radius: 18px; background: #2A1866; color: #FFFFFF; display: grid; place-items: center; font-size: 20px; font-weight: 800">01</span><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px"><span class="num" style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #7A68B0">SUBJECT</span><strong style="font-size: 20px; font-weight: 900">邮件标题</strong><span style="font-size: 17px; font-weight: 700; color: #3B1F8F">&lt;评测项目名称&gt; 评测申请</span></div></div><div class="spring lift" style="border-radius: 32px; background: #F7F4FF; padding: 30px 32px; display: flex; gap: 22px; align-items: flex-start"><span class="num" style="flex: none; width: 52px; height: 52px; border-radius: 18px; background: #2A1866; color: #FFFFFF; display: grid; place-items: center; font-size: 20px; font-weight: 800">02</span><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px"><span class="num" style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #7A68B0">CONTENT</span><strong style="font-size: 20px; font-weight: 900">邮件需包含的内容</strong><div class="grid3" style="display: grid; gap: 10px"><div style="border-radius: 18px; background: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 700">评测项目名称</span><span style="font-size: 13px; line-height: 1.7; color: #5F5878">本次申请的项目名称，与邮件标题一致</span></div><div style="border-radius: 18px; background: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 700">申请人信息</span><span style="font-size: 13px; line-height: 1.7; color: #5F5878">姓名、单位机构</span></div><div style="border-radius: 18px; background: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 700">联系方式</span><span style="font-size: 13px; line-height: 1.7; color: #5F5878">联系邮箱，可附联系电话</span></div><div style="border-radius: 18px; background: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 700">模型名称</span><span style="font-size: 13px; line-height: 1.7; color: #5F5878">参评模型的名称与版本</span></div><div style="border-radius: 18px; background: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 700">模型简介</span><span style="font-size: 13px; line-height: 1.7; color: #5F5878">模型定位、主要能力等</span></div><div style="border-radius: 18px; background: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 700">评测场景</span><span style="font-size: 13px; line-height: 1.7; color: #5F5878">运动数据解读 / 个性化课程训练方案 / 运动专业知识问答 / 其他</span></div></div></div></div><div class="spring lift" style="border-radius: 32px; background: #F7F4FF; padding: 30px 32px; display: flex; gap: 22px; align-items: flex-start"><span class="num" style="flex: none; width: 52px; height: 52px; border-radius: 18px; background: #2A1866; color: #FFFFFF; display: grid; place-items: center; font-size: 20px; font-weight: 800">03</span><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px"><span class="num" style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #7A68B0">SEND TO</span><strong style="font-size: 20px; font-weight: 900">发送至</strong><a href="mailto:benchmarkcontact@keep.com" style="font-size: 20px; font-weight: 800; overflow-wrap: anywhere">benchmarkcontact@keep.com</a></div></div></div></div></section><footer style="padding: 72px 24px 40px"><div style="max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #6E6690"><img src="/mb/assets/movebench-wordmark.png" alt="MoveBench" style="height: 18px; width: auto"><span>© 2026 MoveBench · All rights reserved.</span></div></footer></div></div>
 <template id="mb-tpl">
 
 <div class="mb" style="background: #FFFFFF">
@@ -82,73 +71,26 @@ textarea.field{resize:vertical;min-height:120px;line-height:1.7}
 <section style="padding: 40px 24px 0">
 <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
 
-<form onSubmit="{{ submit }}" novalidate style="flex: 999 1 560px; min-width: 0; border-radius: 36px; background: #F7F4FF; padding: 36px; display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-size: 26px; font-weight: 900">填写申请信息</h2>
-<p style="margin: 0; font-size: 14px; line-height: 1.8; color: #5F5878">带 * 的为必填项。点击「发送申请邮件」后，会用你的邮箱应用打开一封已写好的邮件，确认后发送即可。</p>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<template sc-for list="{{ blocks }}" as="b" hint-placeholder-count="3">
+<div class="spring lift" style="border-radius: 32px; background: #F7F4FF; padding: 30px 32px; display: flex; gap: 22px; align-items: flex-start">
+<span class="num" style="flex: none; width: 52px; height: 52px; border-radius: 18px; background: #2A1866; color: #FFFFFF; display: grid; place-items: center; font-size: 20px; font-weight: 800">{{ b.ix }}</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<span class="num" style="font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #7A68B0">{{ b.en }}</span>
+<strong style="font-size: 20px; font-weight: 900">{{ b.title }}</strong>
+<template sc-if value="{{ b.isMail }}" hint-placeholder-val="{{ false }}"><a href="mailto:benchmarkcontact@keep.com" style="font-size: 20px; font-weight: 800; overflow-wrap: anywhere">benchmarkcontact@keep.com</a></template>
+<template sc-if value="{{ b.isText }}" hint-placeholder-val="{{ false }}"><span style="font-size: 17px; font-weight: 700; color: #3B1F8F">{{ b.text }}</span></template>
+<template sc-if value="{{ b.isList }}" hint-placeholder-val="{{ true }}"><div class="grid3" style="display: grid; gap: 10px">
+<template sc-for list="{{ b.items }}" as="it" hint-placeholder-count="6">
+<div style="border-radius: 18px; background: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 700">{{ it.k }}</span><span style="font-size: 13px; line-height: 1.7; color: #5F5878">{{ it.d }}</span></div>
+</template>
+</div></template>
 </div>
-
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">评测项目名称 *
-<input class="field" type="text" name="project" placeholder="例如：XX 大模型运动健康能力评测" value="{{ f.project }}" onInput="{{ set.project }}">
-</label>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">姓名 *
-<input class="field" type="text" name="name" autocomplete="name" value="{{ f.name }}" onInput="{{ set.name }}">
-</label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">单位机构 *
-<input class="field" type="text" name="org" autocomplete="organization" value="{{ f.org }}" onInput="{{ set.org }}">
-</label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">联系邮箱 *
-<input class="field" type="email" name="email" autocomplete="email" value="{{ f.email }}" onInput="{{ set.email }}">
-</label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">联系电话
-<input class="field" type="tel" name="phone" autocomplete="tel" value="{{ f.phone }}" onInput="{{ set.phone }}">
-</label>
 </div>
-
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">模型名称 *
-<input class="field" type="text" name="model" placeholder="例如：XX-Pro 2.0" value="{{ f.model }}" onInput="{{ set.model }}">
-</label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">模型简介
-<textarea class="field" name="intro" placeholder="模型定位、版本、主要能力等" onInput="{{ set.intro }}">{{ f.intro }}</textarea>
-</label>
-
-<fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
-<legend style="font-size: 14px; font-weight: 700; padding: 0; margin-bottom: 10px">希望参与的评测场景（可多选）</legend>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<template sc-for list="{{ scenes }}" as="sc" hint-placeholder-count="4">
-<button class="opt spring" type="button" aria-pressed="{{ sc.pressed }}" onClick="{{ sc.toggle }}" style="padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; background: {{ sc.bg }}; color: {{ sc.fg }}; border: 1.5px solid {{ sc.border }}">{{ sc.label }}</button>
 </template>
 </div>
-</fieldset>
 
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">补充说明
-<textarea class="field" name="note" placeholder="其他希望我们了解的信息" onInput="{{ set.note }}">{{ f.note }}</textarea>
-</label>
 
-<template sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
-<p role="alert" style="margin: 0; border-radius: 18px; background: #FFE8D9; color: #7A2E0A; padding: 12px 16px; font-size: 14px; font-weight: 700">{{ error }}</p>
-</template>
-<template sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
-<p role="status" style="margin: 0; border-radius: 18px; background: #EDE6FF; color: #2A1866; padding: 12px 16px; font-size: 14px; font-weight: 700">已为你打开邮件，请在邮箱应用里确认并发送。如果没有弹出邮箱应用，可以复制右侧邮箱地址手动发送。</p>
-</template>
-
-<button class="btn spring" type="submit" style="align-self: flex-start; padding: 18px 32px; border: none; border-radius: 999px; background: #5B34C9; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; box-shadow: 0 12px 28px rgba(91,52,201,.3); cursor: pointer">发送申请邮件 →</button>
-</form>
-
-<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="border-radius: 32px; background: #2A1866; color: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 13px; color: #C9B8FF; font-weight: 700">发送至</span>
-<a href="mailto:benchmarkcontact@keep.com" style="font-size: 18px; font-weight: 800; color: #FFFFFF; overflow-wrap: anywhere">benchmarkcontact@keep.com</a>
-<span style="font-size: 13px; color: #C9B8FF; font-weight: 700; margin-top: 6px">邮件标题</span>
-<strong style="font-size: 16px">&lt;评测项目名称&gt; 评测申请</strong>
-</div>
-<div style="border-radius: 32px; background: #F7F4FF; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<strong style="font-size: 16px">评估流程</strong>
-<p style="margin: 0; font-size: 14px; line-height: 1.85; color: #5F5878">我们会在收到申请后进行评估，并根据情况进行回复。</p>
-</div>
-</aside>
 </div>
 </section>
 
@@ -163,44 +105,20 @@ textarea.field{resize:vertical;min-height:120px;line-height:1.7}
 <script src="/mb/dc-lite.js"></script>
 <script>
 class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { f: { project: '', name: '', org: '', email: '', phone: '', model: '', intro: '', note: '' }, scenes: [], error: '', sent: false };
-  }
   renderVals() {
-    const st = this.state;
-    const set = {};
-    Object.keys(st.f).forEach((k) => {
-      set[k] = (e) => this.setState({ f: Object.assign({}, this.state.f, { [k]: e.target.value }), error: '', sent: false });
-    });
-    const SC = ['运动数据解读', '个性化课程训练方案', '运动专业知识问答', '其他场景'];
-    const scenes = SC.map((label) => {
-      const on = st.scenes.indexOf(label) >= 0;
-      return { label, pressed: on ? 'true' : 'false', bg: on ? '#5B34C9' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3B2E68', border: on ? '#5B34C9' : '#E2D9FA',
-        toggle: () => this.setState({ scenes: on ? this.state.scenes.filter((x) => x !== label) : this.state.scenes.concat([label]), sent: false }) };
-    });
-    const submit = (e) => {
-      if (e && e.preventDefault) e.preventDefault();
-      const f = this.state.f;
-      const miss = [['project', '评测项目名称'], ['name', '姓名'], ['org', '单位机构'], ['email', '联系邮箱'], ['model', '模型名称']].filter((x) => !f[x[0]].trim()).map((x) => x[1]);
-      if (miss.length) { this.setState({ error: '请填写：' + miss.join('、'), sent: false }); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) { this.setState({ error: '联系邮箱格式不正确', sent: false }); return; }
-      const lines = [
-        '评测项目名称：' + f.project.trim(),
-        '姓名：' + f.name.trim(),
-        '单位机构：' + f.org.trim(),
-        '联系邮箱：' + f.email.trim(),
-        '联系电话：' + (f.phone.trim() || '未填写'),
-        '模型名称：' + f.model.trim(),
-        '模型简介：' + (f.intro.trim() || '未填写'),
-        '希望参与的评测场景：' + (this.state.scenes.length ? this.state.scenes.join('、') : '未选择'),
-        '补充说明：' + (f.note.trim() || '无')
-      ];
-      const url = 'mailto:benchmarkcontact@keep.com?subject=' + encodeURIComponent(f.project.trim() + ' 评测申请') + '&body=' + encodeURIComponent(lines.join('\n'));
-      this.setState({ error: '', sent: true });
-      try { window.location.href = url; } catch (err) {}
-    };
-    return { f: st.f, set, scenes, submit, hasError: !!st.error, error: st.error, sent: st.sent };
+    const blocks = [
+      { ix: '01', en: 'SUBJECT', title: '邮件标题', isMail: false, isText: true, isList: false, text: '<评测项目名称> 评测申请', items: [] },
+      { ix: '02', en: 'CONTENT', title: '邮件需包含的内容', isMail: false, isText: false, isList: true, text: '', items: [
+        { k: '评测项目名称', d: '本次申请的项目名称，与邮件标题一致' },
+        { k: '申请人信息', d: '姓名、单位机构' },
+        { k: '联系方式', d: '联系邮箱，可附联系电话' },
+        { k: '模型名称', d: '参评模型的名称与版本' },
+        { k: '模型简介', d: '模型定位、主要能力等' },
+        { k: '评测场景', d: '运动数据解读 / 个性化课程训练方案 / 运动专业知识问答 / 其他' }
+      ] },
+      { ix: '03', en: 'SEND TO', title: '发送至', isMail: true, isText: false, isList: false, text: '', items: [] }
+    ];
+    return { blocks };
   }
 }
 MBMount(Component, '#mb-tpl', '#mb-app');

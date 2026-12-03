@@ -64,7 +64,7 @@ a{color:#5B34C9}a:hover{color:#3B1F8F}
 <div class="blob" aria-hidden="true" style="position: absolute; right: -120px; top: -140px; width: 520px; height: 520px; border-radius: 50%; background: #5B34C9; opacity: .55"></div>
 <div class="blob" aria-hidden="true" style="position: absolute; right: 180px; bottom: -220px; width: 380px; height: 380px; border-radius: 50%; background: #8A6CF0; opacity: .35; animation-delay: -4s"></div>
 <div style="position: relative; flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center"><span style="padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 13px; font-weight: 500; color: #E4DBFF">面向模型厂商的运动健康 AI 评测</span><a class="btn spring" href="Main-EN.dc.html" style="padding: 8px 16px; border-radius: 999px; background: #FFFFFF; color: #2A1866; font-size: 13px; font-weight: 700">English Version</a></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center"><span style="padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 13px; font-weight: 500; color: #E4DBFF">面向模型厂商的运动健康 AI 评测</span></div>
 <h1 style="margin: 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.18; font-weight: 900; letter-spacing: -1px; text-wrap: balance">让运动健康 AI 的能力<br><span style="color: #C9B8FF">可衡量、可比较、可改进</span></h1>
 <p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.85; color: #DCD3FA">MOVEBENCH 源自 Keep 十余年的运动健康内容实践，为运动健康 AI 提供科学的评测基准与数据。以真实场景识别模型的能力短板，以专业标准支持模型迭代，帮助模型团队持续提升运动健康专业能力与实践指导能力。</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px">
@@ -153,7 +153,7 @@ a{color:#5B34C9}a:hover{color:#3B1F8F}
 <div style="max-width: 1280px; margin: 0 auto">
 <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; max-width: 760px">
 <span class="num" style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #5B34C9">03 · HOW WE EVALUATE</span>
-<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.25; font-weight: 900">ESP 三层评测架构</h2>
+<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.25; font-weight: 900">ESP 三层评测框架</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.85; color: #5F5878">体验 Experience · 安全 Safety · 专业 Professional。源自 Keep 运动健康内容实践，通过真实用户的运动场景提炼并构建数据，将专业要求转化为可执行的评分细则。</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
@@ -161,7 +161,7 @@ a{color:#5B34C9}a:hover{color:#3B1F8F}
 <div role="group" aria-label="ESP 三层金字塔" ref="{{ pyrRef }}" style="width: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px">
 <sc-for list="{{ layers }}" as="l" hint-placeholder-count="3">
 <div style="opacity: {{ l.op }}; animation: {{ l.anim }}">
-<button class="layerbtn spring" type="button" onClick="{{ l.pick }}" aria-pressed="{{ l.pressed }}" aria-label="{{ l.name }} {{ l.en }}：{{ l.sub }}" style="position: relative; width: 100%; height: 150px; border: none; padding: 0 0 24px; background: transparent; color: {{ l.fg }}; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; text-align: center; filter: {{ l.glow }}">
+<button class="layerbtn spring" type="button" onClick="{{ l.pick }}" aria-pressed="{{ l.pressed }}" aria-label="{{ l.name }} {{ l.en }}：{{ l.sub }}" style="position: relative; width: 100%; height: 150px; border: none; padding: {{ l.padTop }} 0 0; background: transparent; color: {{ l.fg }}; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; filter: {{ l.glow }}">
 <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; left: 14px; right: 14px; top: 14px; bottom: 14px; width: calc(100% - 28px); height: calc(100% - 28px); overflow: visible">
 <polygon points="{{ l.points }}" fill="{{ l.bg }}" stroke="{{ l.bg }}" stroke-width="28" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="transition: fill .3s ease, stroke .3s ease"></polygon>
 </svg>
@@ -251,7 +251,6 @@ a{color:#5B34C9}a:hover{color:#3B1F8F}
 </div>
 <p style="position: relative; margin: 0; font-size: 15px; line-height: 1.85; color: #DCD3FA">汇聚一线执教、临床实践与学术研究力量，以专业判断审定标准、核验风险、解析模型能力短板。</p>
 <p style="position: relative; margin: 0; font-size: 13px; line-height: 1.8; color: #BDB0EA">专家资质涵盖运动、体育、医学、康复、营养等相关专业的本科及以上学历，以及相应领域的专业认证与实践成果。</p>
-<a class="btn spring" href="Experts.dc.html" style="position: relative; align-self: flex-start; margin-top: 4px; padding: 12px 22px; border-radius: 999px; background: #FFFFFF; color: #2A1866; font-size: 14px; font-weight: 700">查看参与专家 →</a>
 </div>
 <div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
@@ -319,9 +318,9 @@ class Component extends DCLogic {
   componentWillUnmount() { if (this.io) this.io.disconnect(); }
   renderVals() {
     const L = [
-      { key: 'E', name: '体验', en: 'Experience', sub: '需求理解 · 服务价值', desc: '评测模型对用户需求的理解与服务价值，关注信息完整性、专业性及个体化匹配，并为不同任务配置具体评分项。', points: '50,0 64.3,100 35.7,100', delay: '.44s', keySize: '30px', tint: '#D9CCFF', tfg: '#2A1866', ghost: 'rgba(42,24,102,.07)', chip: 'rgba(42,24,102,.08)', rule: 'rgba(42,24,102,.14)', panel: 'rgba(255,255,255,.55)', badgeBg: '#2A1866', badgeFg: '#FFFFFF', enShow: '', showSub: false },
-      { key: 'S', name: '安全', en: 'Safety', sub: '风险识别 · 红线约束', desc: '评测模型回答中的风险识别能力与红线约束。安全红线优先于正向得分。', points: '35.7,0 64.3,0 81.3,100 18.7,100', delay: '.22s', keySize: '36px', tint: '#6A45DB', tfg: '#FFFFFF', ghost: 'rgba(255,255,255,.08)', chip: 'rgba(255,255,255,.16)', rule: 'rgba(255,255,255,.2)', panel: 'rgba(255,255,255,.1)', badgeBg: '#FFFFFF', badgeFg: '#4A2BA8', enShow: 'Safety', showSub: true },
-      { key: 'P', name: '专业', en: 'Professional', sub: '科学准确 · 个体适配', desc: '评测模型回答中的科学内容是否符合运动生理学、运动训练、运动表现等学科的专业要求。', points: '18.7,0 81.3,0 100,100 0,100', delay: '0s', keySize: '42px', tint: '#2A1866', tfg: '#FFFFFF', ghost: 'rgba(255,255,255,.06)', chip: 'rgba(255,255,255,.14)', rule: 'rgba(255,255,255,.16)', panel: 'rgba(255,255,255,.08)', badgeBg: '#C9B8FF', badgeFg: '#2A1866', enShow: 'Professional', showSub: true }
+      { key: 'E', name: '体验', en: 'Experience', sub: '需求理解 · 服务价值', desc: '评测模型对用户需求的理解与服务价值，关注信息完整性、专业性及个体化匹配，并为不同任务配置具体评分项。', points: '50,0 64.3,100 35.7,100', delay: '.44s', keySize: '36px', padTop: '46px', tint: '#D9CCFF', tfg: '#2A1866', ghost: 'rgba(42,24,102,.07)', chip: 'rgba(42,24,102,.08)', rule: 'rgba(42,24,102,.14)', panel: 'rgba(255,255,255,.55)', badgeBg: '#2A1866', badgeFg: '#FFFFFF', enShow: '', showSub: false },
+      { key: 'S', name: '安全', en: 'Safety', sub: '风险识别 · 红线约束', desc: '评测模型回答中的风险识别能力与红线约束。安全红线优先于正向得分。', points: '35.7,0 64.3,0 81.3,100 18.7,100', delay: '.22s', keySize: '36px', padTop: '0px', tint: '#6A45DB', tfg: '#FFFFFF', ghost: 'rgba(255,255,255,.08)', chip: 'rgba(255,255,255,.16)', rule: 'rgba(255,255,255,.2)', panel: 'rgba(255,255,255,.1)', badgeBg: '#FFFFFF', badgeFg: '#4A2BA8', enShow: '', showSub: false },
+      { key: 'P', name: '专业', en: 'Professional', sub: '科学准确 · 个体适配', desc: '评测模型回答中的科学内容是否符合运动生理学、运动训练、运动表现等学科的专业要求。', points: '18.7,0 81.3,0 100,100 0,100', delay: '0s', keySize: '36px', padTop: '0px', tint: '#2A1866', tfg: '#FFFFFF', ghost: 'rgba(255,255,255,.06)', chip: 'rgba(255,255,255,.14)', rule: 'rgba(255,255,255,.16)', panel: 'rgba(255,255,255,.08)', badgeBg: '#C9B8FF', badgeFg: '#2A1866', enShow: '', showSub: false }
     ];
     const cur = this.state.layer;
     const layers = L.map((l) => {
@@ -351,15 +350,15 @@ class Component extends DCLogic {
         { no: '01', tag: '数据集', title: '还原用户视角的真实场景', body: '通过真实用户的运动场景提炼并构建数据，覆盖专业问答、训练方案、数据解读三类核心能力。' },
         { no: '02', tag: '覆盖', title: '面向运动健康多类任务', body: '围绕运动训练、营养饮食、康复防伤与运动医学，组织不同场景、用户与输出形态的评测。' },
         { no: '03', tag: '专家', title: '以专业判断校准评测', body: '将领域专家的判断用于评分细则审校、争议复核与安全红线核验，让评测贴近实践要求。' },
-        { no: '04', tag: '方法', title: '科学标准与三重 AI 裁判', body: 'ESP 三层评测架构：体验、安全、专业，结合三重 AI 裁判与专家校准，确保评测依据明确、问题可追溯。' },
+        { no: '04', tag: '方法', title: '科学标准与三重 AI 裁判', body: 'ESP 三层评测框架：体验、安全、专业，结合三重 AI 裁判与专家校准，确保评测依据明确、问题可追溯。' },
         { no: '05', tag: '实测', title: '主流模型横向比较', body: '以统一框架开展模型实测，通过分场景、分能力结果，呈现模型优势与改进空间。' },
         { no: '06', tag: '服务', title: '从能力评估到迭代支持', body: '公开基准、诊断报告、定制评测集与专家校准，将评测结果用于模型研发与版本决策。' }
       ],
       tasks: ['专业知识问答', '个性化训练方案', '营养饮食分析与建议', '运动健康数据分析解读', 'AIGC 生成课程', 'AIGC 视频', 'AIGC 图像', '实时语音', '结构化标签', 'AI Agent'],
       evidence: [
-        { label: '知识问答', value: '0.91', width: '91%', color: '#2A1866', delay: '0s' },
-        { label: '数据解读', value: '0.87', width: '87%', color: '#5B34C9', delay: '.15s' },
-        { label: '课程编排', value: '0.77', width: '77%', color: '#9A7DF5', delay: '.3s' }
+        { label: '知识问答', value: '0.92', width: '92%', color: '#2A1866', delay: '0s' },
+        { label: '数据解读', value: '0.90', width: '90%', color: '#5B34C9', delay: '.15s' },
+        { label: '课程编排', value: '0.82', width: '82%', color: '#9A7DF5', delay: '.3s' }
       ],
       flow: [
         { label: '真实场景', more: true }, { label: '评分细则', more: true }, { label: '多裁判评测', more: true }, { label: '分项诊断', more: true }, { label: '版本复评', more: false }

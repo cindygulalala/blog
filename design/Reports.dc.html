@@ -116,7 +116,6 @@ a{color:#5B34C9}a:hover{color:#3B1F8F}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
 <a class="btn spring" href="{{ cur.url }}" style="padding: 15px 26px; border-radius: 999px; background: #2A1866; color: #FFFFFF; font-weight: 700; font-size: 15px">{{ readLabel }}</a>
-<span style="font-size: 13px; color: #5F5878">{{ cur.note }}</span>
 </div>
 </article>
 </div>
@@ -135,16 +134,16 @@ a{color:#5B34C9}a:hover{color:#3B1F8F}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { pick: 'qwen', lang: 'zh' };
+    this.state = { pick: 'qwen' };
   }
   renderVals() {
     const st = this.state;
     const R = [
-      { id: 'qwen', no: 'REPORT #2', date: '2026-11-26', model: 'Qwen-4-Max',
+      { id: 'qwen', no: 'REPORT #2', date: '2026-11-26', model: 'Qwen4-Max',
         headline: '专业深度回归，客观知识准确率却首次下滑',
-        kicker: 'KEY FINDINGS · QWEN-MAX 三代对比',
-        title: 'Qwen-4-Max：专业深度回归，知识准确率下滑',
-        lead: 'Qwen-4-Max 在运动健康能力上带来显著升级：恢复了上一代减弱的专业深度，并取得 Qwen-Max 系列最高的综合表现。但在这些提升之下，客观知识准确率出现了值得关注的反向趋势。',
+        kicker: 'KEY FINDINGS · Qwen Max 三代对比',
+        title: 'Qwen4-Max：专业深度回归，知识准确率下滑',
+        lead: 'Qwen4-Max 在运动健康能力上带来显著升级：恢复了上一代减弱的专业深度，并取得 Qwen Max 系列最高的综合表现。但在这些提升之下，客观知识准确率出现了值得关注的反向趋势。',
         kpis: [
           { v: '95.0%', label: '综合得分', note: '系列最高', bg: '#2A1866', fg: '#FFFFFF' },
           { v: '93.3', label: '开放题得分', note: '三代由 80.6 升至 93.3', bg: '#5B34C9', fg: '#FFFFFF' },
@@ -157,25 +156,25 @@ class Component extends DCLogic {
           { n: '3', t: '客观知识准确率首次下滑', b: '开放题表现大幅提升的同时，多选知识问答由 100.0% 降至 97.4%，降幅最明显。' },
           { n: '4', t: '仅有综合分不足以判断进展', b: '开放题表现与客观准确率出现分化，需要细粒度能力评估与持续的回归测试。' }
         ],
-        zh: 'Post-Qwen.dc.html', en: 'Post-Qwen-EN.dc.html' },
-      { id: 'doubao', no: 'REPORT', date: '2026-11-26', model: 'Doubao Seed 2.1-Pro',
+        zh: 'Post-Qwen.dc.html' },
+      { id: 'doubao', no: 'REPORT #1', date: '2026-11-26', model: 'Doubao-Seed-2.1-pro',
         headline: '不是全面升级，而是一次「偏科」式的能力再分配',
-        kicker: 'KEY FINDINGS · 2.0-PRO → 2.1-PRO',
-        title: 'Doubao Seed 2.1-Pro：得到了什么，又放弃了什么',
+        kicker: 'KEY FINDINGS · Doubao-Seed-2.0-pro → 2.1-pro',
+        title: 'Doubao-Seed-2.1-pro：得到了什么，又放弃了什么',
         lead: '新版本把提升集中在容易优化、容易得分的表层能力——格式与结构、安全护栏、主动免责声明与数据核验；代价由更难优化的核心能力承担：数据分析、逻辑推理出现绝对回退。输出更整洁、更安全，但专业分析的深度弱于上一代。',
         kpis: [
-          { v: '+7.6', label: '开放题综合分变化', note: '两代整体提升', bg: '#2A1866', fg: '#FFFFFF' },
+          { v: '+7.5', label: '开放题综合分变化', note: '两代整体提升', bg: '#2A1866', fg: '#FFFFFF' },
           { v: '17%→4%', label: '满分回答占比', note: '约降四分之三', bg: '#FFE8D9', fg: '#7A2E0A' },
-          { v: '69→82.5', label: 'PG 任务分', note: '+13.5，去整体后 +5.9', bg: '#5B34C9', fg: '#FFFFFF' },
+          { v: '69→82.5', label: '个性化课程训练方案得分', note: '+13.5，去整体后 +6.0', bg: '#5B34C9', fg: '#FFFFFF' },
           { v: '+13.9', label: '医疗边界识别', note: '安全维度提升', bg: '#FFFFFF', fg: '#1E1340' }
         ],
         findings: [
           { n: '1', t: '不是全面回退，而是能力再分配', b: '开放题与客观题分数同时上升，这一代不呈现全面回退，不应把「回退」框架直接套用过来。' },
-          { n: '2', t: '先补短板，最容易得分', b: '结构化呈现、数据核验、PG 任务等上一代最弱的项目获得最大提升，基本填平低点。' },
-          { n: '3', t: '专业深度被牺牲', b: '专业层面相对最弱；数据分析、逻辑推理出现绝对回退，DA 任务提升落后于整体趋势。' },
+          { n: '2', t: '先补短板，最容易得分', b: '结构化呈现、数据核验、个性化课程训练方案任务等上一代最弱的项目获得最大提升，基本填平低点。' },
+          { n: '3', t: '专业深度被牺牲', b: '专业层面相对最弱；数据分析、逻辑推理出现绝对回退，运动数据解读任务提升落后于整体趋势。' },
           { n: '4', t: '峰值消失', b: '满分回答占比由 17% 降至 4%，新版本几乎不再产出「出色」回答：更稳定，也更平庸。' }
         ],
-        zh: 'Post-Doubao.dc.html', en: 'Post-Doubao-EN.dc.html' }
+        zh: 'Post-Doubao.dc.html' }
     ];
     const curRaw = R.find((r) => r.id === st.pick);
     const list = R.map((r) => {
@@ -184,15 +183,11 @@ class Component extends DCLogic {
         bg: on ? '#2A1866' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1E1340', shadow: on ? '0 18px 40px rgba(42,24,102,.28)' : '0 0 0 1.5px #ECE6FB',
         tagBg: on ? '#C9B8FF' : '#F1ECFF', tagFg: on ? '#2A1866' : '#5B34C9', pick: () => this.setState({ pick: r.id }) };
     });
-    const langs = [{ id: 'zh', label: '中文' }, { id: 'en', label: 'English' }].map((l) => {
-      const on = l.id === st.lang;
-      return { label: l.label, sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#2A1866' : '#FFFFFF', pick: () => this.setState({ lang: l.id }) };
-    });
     return {
       accent: this.props.accent ?? '#5B34C9',
-      langs, list, count: R.length,
-      cur: Object.assign({}, curRaw, { url: st.lang === 'zh' ? curRaw.zh : curRaw.en, note: '数据均取自报告原文。' }),
-      readLabel: st.lang === 'zh' ? '阅读完整报告 →' : 'Read the English report →'
+      list, count: R.length,
+      cur: Object.assign({}, curRaw, { url: curRaw.zh }),
+      readLabel: '阅读完整报告 →'
     };
   }
 }
